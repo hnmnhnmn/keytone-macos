@@ -48,8 +48,10 @@ jobs:
         run: |
           $setup = (Get-Item release\*.exe).FullName; $app = "$env:LOCALAPPDATA\Programs\Keytone\Keytone.exe"
           function Check($ok, $what) { "$(if ($ok) {'ok  '} else {'FAIL'}) $what"; if (!$ok) { $script:bad = 1 } }
+          # Not -Wait: that would also wait for Keytone, which the installer opens.
+          function Silent($exe) { $p = Start-Process $exe "/VERYSILENT /SUPPRESSMSGBOXES" -PassThru; Check ($p.WaitForExit(60000)) "finished: $(Split-Path $exe -Leaf)" }
           $bad = 0
-          Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES" -Wait
+          Silent $setup
           Check (Test-Path $app) "installed"
           Start-Process $app; Start-Sleep 8
           $p = Get-Process Keytone -ErrorAction SilentlyContinue
@@ -62,12 +64,13 @@ jobs:
           Check (@(Get-Process Keytone).Count -eq 1) "only one copy runs"
           $run = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
           Check ((Get-ItemProperty $run).Keytone -like '*Keytone.exe" --tray') "starts at login"
-          Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES" -Wait
+          Silent $setup
           Check (Test-Path $app) "updated while running"
+          Get-Process Keytone -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
           Start-Process $app "--tray"; Start-Sleep 5
           $p = Get-Process Keytone -ErrorAction SilentlyContinue
           Check ($p -and $p.MainWindowHandle -eq 0) "starts hidden in the tray"
-          Start-Process (Join-Path (Split-Path $app) unins000.exe) "/VERYSILENT /SUPPRESSMSGBOXES" -Wait; Start-Sleep 3
+          Silent (Join-Path (Split-Path $app) unins000.exe); for ($i = 0; (Test-Path $app) -and $i -lt 30; $i++) { Start-Sleep 1 }; Start-Sleep 2
           Check (!(Test-Path $app)) "uninstalled"
           Check (!(Get-ItemProperty $run).Keytone) "login entry removed"
           Check (!(Test-Path HKCU:\Software\Keytone)) "settings removed"
