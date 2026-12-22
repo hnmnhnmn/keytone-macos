@@ -62,6 +62,7 @@ final class Model {
         }
         granted = monitor.start()
         if !granted {
+            forgetOldAccess()
             Task {
                 while !granted {
                     try? await Task.sleep(for: .seconds(1))
@@ -106,6 +107,18 @@ final class Model {
             }
             demo = false
         }
+    }
+
+    /// After an update macOS still lists the old build as on, but blocks the new one. Remove that dead entry
+    /// so the next request adds this build. Only runs when this build has no access, not on the first launch, and only for this app.
+    private func forgetOldAccess() {
+        guard UserDefaults.standard.bool(forKey: "launched"), let id = Bundle.main.bundleIdentifier else { return }
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
+        p.arguments = ["reset", "ListenEvent", id]
+        p.standardOutput = FileHandle.nullDevice
+        p.standardError = FileHandle.nullDevice
+        do { try p.run(); p.waitUntilExit() } catch { NSLog("Keytone: tccutil failed: \(error)") }
     }
 
     func requestAccess() {

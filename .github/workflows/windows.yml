@@ -1,0 +1,80 @@
+# Builds the Windows installer, then tests it on a real Windows machine.
+name: Windows
+on:
+  push:
+    paths: [windows/**, Resources/**, VERSION, .github/workflows/windows.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          pip install -q pillow; python windows/assets.py
+          dotnet build windows/Keytone.csproj -c Release -v q -nologo
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Pack
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress | Select-Object -Last 3 }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q windows\Keytone.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Get-FileHash release\*.exe | Format-List; (Get-Item release\*.exe).Length
+      - uses: actions/upload-artifact@v4
+        with: { name: installer, path: release/*.exe }
+      - name: Test sounds and window
+        run: |
+          mkdir out | Out-Null
+          $exe = "windows\bin\Release\net48\Keytone.exe"; $bad = 0
+          foreach ($t in @(@("--test-sounds", "out\sounds.txt"), @("--test-shots", "out\shots"))) {
+            $p = Start-Process $exe $t -PassThru
+            if (!$p.WaitForExit(180000)) { $p.Kill(); "$t timed out"; $bad = 1 } elseif ($p.ExitCode) { $bad = 1 }
+          }
+          Get-Content out\sounds.txt, out\shots\result.txt
+          exit $bad
+      - name: Add a virtual sound card
+        uses: LABSN/sound-ci-helpers@v1
+      - name: Test keys and speakers
+        run: |
+          $p = Start-Process windows\bin\Release\net48\Keytone.exe @("--test-live", "out\live.txt") -PassThru
+          if (!$p.WaitForExit(60000)) { $p.Kill(); "timed out"; exit 1 }
+          Get-Content out\live.txt
+          exit $p.ExitCode
+      - name: Install, run, update, uninstall
+        run: |
+          $setup = (Get-Item release\*.exe).FullName; $app = "$env:LOCALAPPDATA\Programs\Keytone\Keytone.exe"
+          function Check($ok, $what) { "$(if ($ok) {'ok  '} else {'FAIL'}) $what"; if (!$ok) { $script:bad = 1 } }
+          # Not -Wait: that would also wait for Keytone, which the installer opens.
+          function Silent($exe) { $p = Start-Process $exe "/VERYSILENT /SUPPRESSMSGBOXES" -PassThru; Check ($p.WaitForExit(60000)) "finished: $(Split-Path $exe -Leaf)" }
+          $bad = 0
+          Silent $setup
+          Check (Test-Path $app) "installed"
+          Start-Process $app; Start-Sleep 8
+          $p = Get-Process Keytone -ErrorAction SilentlyContinue
+          Check ($p -and $p.MainWindowTitle -eq "Keytone") "window open"
+          if ($p) { "memory $([int]($p.WorkingSet64 / 1MB)) MB, cpu $($p.CPU) s" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+          [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$pwd\out\desktop.png")
+          Start-Process $app; Start-Sleep 3
+          Check (@(Get-Process Keytone).Count -eq 1) "only one copy runs"
+          $run = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
+          Check ((Get-ItemProperty $run).Keytone -like '*Keytone.exe" --tray') "starts at login"
+          Silent $setup
+          Check (Test-Path $app) "updated while running"
+          Get-Process Keytone -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+          Start-Process $app "--tray"; Start-Sleep 5
+          $p = Get-Process Keytone -ErrorAction SilentlyContinue
+          Check ($p -and $p.MainWindowHandle -eq 0) "starts hidden in the tray"
+          Silent (Join-Path (Split-Path $app) unins000.exe); for ($i = 0; (Test-Path $app) -and $i -lt 30; $i++) { Start-Sleep 1 }; Start-Sleep 2
+          Check (!(Test-Path $app)) "uninstalled"
+          Check (!(Get-ItemProperty $run).Keytone) "login entry removed"
+          Check (!(Test-Path HKCU:\Software\Keytone)) "settings removed"
+          exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: checks, path: out }

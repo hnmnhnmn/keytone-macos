@@ -22,7 +22,7 @@ struct AccessNotice: View {
         if !model.granted {
             VStack(alignment: .leading, spacing: 8) {
                 Text(model.text(.accessTitle)).font(.headline)
-                Text(model.text(.accessBody) + " " + model.text(.accessUpdate))
+                Text(model.text(.accessBody))
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 // Side by side when it fits: some languages need two rows in the menu.
                 ViewThatFits(in: .horizontal) {
