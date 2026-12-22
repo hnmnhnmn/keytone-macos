@@ -29,6 +29,8 @@ cat > "$APP/Contents/Info.plist" <<P
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
 <key>CFBundleVersion</key><string>$VERSION</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array>$(for l in en vi zh-Hans ja ko es fr de pt-BR ru hi; do printf '<string>%s</string>' $l; done)</array>
 <key>LSUIElement</key><true/>
 </dict></plist>
 P

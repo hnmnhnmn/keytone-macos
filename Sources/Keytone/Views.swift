@@ -21,19 +21,25 @@ struct AccessNotice: View {
     var body: some View {
         if !model.granted {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Cần quyền Giám sát đầu vào").font(.headline)
-                Text("Bật Keytone trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Giám sát đầu vào (Input Monitoring). App chỉ đọc mã phím để phát tiếng, không lưu nội dung bạn gõ. Nếu vừa cập nhật app mà Keytone đã bật sẵn, hãy xoá nó bằng nút − rồi thêm lại.")
+                Text(model.text(.accessTitle)).font(.headline)
+                Text(model.text(.accessBody) + " " + model.text(.accessUpdate))
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                HStack {
-                    Button(model.asked ? "Mở Cài đặt" : "Cấp quyền") { model.requestAccess() }
-                        .buttonStyle(.borderedProminent)
-                    if model.asked { Button("Đã bật, mở lại app") { model.relaunch() } }
+                // Side by side when it fits: some languages need two rows in the menu.
+                ViewThatFits(in: .horizontal) {
+                    HStack { buttons }
+                    VStack(alignment: .leading) { buttons }
                 }
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.orange.opacity(0.14), in: .rect(cornerRadius: 10))
         }
+    }
+
+    @ViewBuilder private var buttons: some View {
+        Button(model.text(model.asked ? .openSettings : .grant)) { model.requestAccess() }
+            .buttonStyle(.borderedProminent)
+        if model.asked { Button(model.text(.relaunch)) { model.relaunch() } }
     }
 }
 
@@ -60,7 +66,17 @@ struct VolumeSlider: View {
     var body: some View {
         HStack {
             Image(systemName: model.volume == 0 ? "speaker.slash" : "speaker.wave.2").frame(width: 20)
-            Slider(value: $model.volume, in: 0...1).accessibilityLabel("Âm lượng")
+            Slider(value: $model.volume, in: 0...1).accessibilityLabel(model.text(.volume))
+        }
+    }
+}
+
+struct LanguagePicker: View {
+    @Bindable var model: Model
+    var body: some View {
+        Picker(model.text(.language), selection: $model.language) {
+            Text(model.text(.system)).tag("")
+            ForEach(L10n.languages, id: \.self) { Text(L10n.text(.name, $0)).tag($0) }
         }
     }
 }
@@ -81,14 +97,15 @@ struct MenuPanel: View {
                 }
             }
             VolumeSlider(model: model)
-            Toggle("Tiếng khi nhả phím", isOn: $model.releases)
-            Toggle("Tự chạy khi bật máy", isOn: Binding(get: { model.launchAtLogin }, set: { model.setLaunchAtLogin($0) }))
+            Toggle(model.text(.releases), isOn: $model.releases)
+            Toggle(model.text(.login), isOn: Binding(get: { model.launchAtLogin }, set: { model.setLaunchAtLogin($0) }))
+            LanguagePicker(model: model)
             if let error = model.loginError { Text(error).font(.caption).foregroundStyle(.red) }
             Divider()
             HStack {
-                Button("Chọn bàn phím…", action: openLibrary)
+                Button(model.text(.choose), action: openLibrary)
                 Spacer()
-                Button("Thoát") { NSApp.terminate(nil) }
+                Button(model.text(.quit)) { NSApp.terminate(nil) }
             }
         }
         .padding(14)
@@ -116,7 +133,7 @@ struct LibraryView: View {
             Divider()
             ScrollView {
                 if boards.isEmpty {
-                    ContentUnavailableView.search(text: search).padding(.top, 60)
+                    ContentUnavailableView(model.text(.noResults), systemImage: "magnifyingglass").padding(.top, 60)
                 }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 14)], spacing: 14) {
                     ForEach(boards) { board in card(board) }
@@ -141,15 +158,19 @@ struct LibraryView: View {
                     VolumeSlider(model: model).frame(maxWidth: 240)
                     HStack {
                         Button { model.toggleDemo() } label: {
-                            Label(model.demo ? "Dừng" : "Nghe thử", systemImage: model.demo ? "stop.fill" : "play.fill")
+                            Label(model.text(model.demo ? .stop : .play), systemImage: model.demo ? "stop.fill" : "play.fill")
                         }
                         .controlSize(.large)
-                        Toggle("Bật tiếng phím", isOn: $model.enabled).toggleStyle(.switch).padding(.leading, 8)
+                        Toggle(model.text(.enable), isOn: $model.enabled).toggleStyle(.switch).padding(.leading, 8)
                     }
                 }
                 Spacer(minLength: 0)
             }
-            TextField("Tìm theo hãng, tên hoặc switch", text: $search).textFieldStyle(.roundedBorder)
+            .overlay(alignment: .topTrailing) {
+                Menu { LanguagePicker(model: model).pickerStyle(.inline) } label: { Image(systemName: "globe") }
+                    .fixedSize().accessibilityLabel(model.text(.language)).help(model.text(.language))
+            }
+            TextField(model.text(.search), text: $search).textFieldStyle(.roundedBorder)
         }
     }
 

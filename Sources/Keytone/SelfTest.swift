@@ -27,7 +27,12 @@ func selfTest() -> Bool {
         if max(tail.0, tail.1) > 0 { failures.append("\(bank): voice did not end") }
     }
     for b in Catalog.shared.boards where Catalog.preview(b.id).size.width == 0 { failures.append("\(b.id): no preview") }
-    print("banks \(Catalog.shared.banks.count), boards \(Catalog.shared.boards.count), keys \(KeyMap.keys.count), peak \(quietest)...\(loudest)")
+    for language in L10n.languages {
+        for key in L10n.Key.allCases where (L10n.table[language]?[key.rawValue] ?? "").isEmpty {
+            failures.append("\(language): missing text \(key.rawValue)")
+        }
+    }
+    print("languages \(L10n.languages.count), banks \(Catalog.shared.banks.count), boards \(Catalog.shared.boards.count), keys \(KeyMap.keys.count), peak \(quietest)...\(loudest)")
     print(failures.isEmpty ? "PASS" : "FAIL\n" + failures.joined(separator: "\n"))
     return failures.isEmpty
 }

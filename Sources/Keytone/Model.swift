@@ -15,6 +15,10 @@ final class Model {
     var releases: Bool { didSet { save(releases, "releases"); gate.set(enabled, releases) } }
     var volume: Double { didSet { save(volume, "volume"); engine.setVolume(Float(volume)) } }
     var loginError: String?
+    /// Empty follows macOS.
+    var language: String { didSet { save(language, "language") } }
+
+    func text(_ key: L10n.Key) -> String { L10n.text(key, language.isEmpty ? L10n.system : language) }
 
     private let gate = Gate()
     private var monitor: KeyMonitor!
@@ -35,6 +39,8 @@ final class Model {
         self.board = board
         let saved = d.string(forKey: "bank") ?? ""
         bank = board.banks.contains(saved) ? saved : board.banks[0]
+        let chosen = d.string(forKey: "language") ?? ""
+        language = L10n.languages.contains(chosen) ? chosen : ""
         enabled = d.bool(forKey: "enabled")
         releases = d.bool(forKey: "releases")
         volume = d.double(forKey: "volume")

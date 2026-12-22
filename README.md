@@ -1,30 +1,46 @@
-# Keytone cho macOS
+# Keytone for macOS
 
-App menu bar (Swift, macOS 14+): gõ phím ở bất kỳ app nào cũng phát tiếng bàn phím cơ. 71 bàn phím, 76 bộ tiếng, lấy từ [1weiho/keytone](https://github.com/1weiho/keytone).
+Mechanical keyboard sounds for everything you type, in any app. Keytone is a native menu bar app with 71 keyboards and 76 sound sets, based on [1weiho/keytone](https://github.com/1weiho/keytone).
 
-## Cài đặt
-1. Mở `Keytone-<phiên bản>.dmg`, kéo **Keytone** vào **Applications**, rồi mở từ đó.
-2. App chưa có chứng thực của Apple nên lần đầu macOS sẽ chặn: vào **System Settings › Privacy & Security**, kéo xuống bấm **Open Anyway**.
-3. Bấm **Cấp quyền** trong app, bật Keytone ở **Input Monitoring**, rồi bấm **Đã bật, mở lại app**.
+<img src="docs/keytone.png" width="820" alt="The Keytone window: the selected keyboard with its switch, volume and typing sounds controls, above a grid of keyboards to choose from">
 
-Keytone tự chạy khi bật máy; tắt được trong menu của app. Cần macOS 14 trở lên, chạy trên cả Apple Silicon và Intel.
+**[Download the latest version](https://github.com/hnmnhnmn/keytone-macos/releases/latest)** (macOS 14 or later, Apple Silicon and Intel)
 
-## Phát triển
-- `./scripts/release.sh`: build và đóng gói `release/Keytone-<phiên bản>.dmg` (số phiên bản ở file `VERSION`).
-- `./build.sh`: build `Keytone.app` và tự kiểm tra (`--selftest`).
-- `./build.sh --install`: build rồi chép vào `/Applications`.
-- `Keytone.app/Contents/MacOS/Keytone --play`: phát thử vài phím qua loa.
+## Install
+1. Open the `.dmg`, drag **Keytone** into **Applications**, then open it from there.
+2. macOS blocks the first launch because the app is not notarized by Apple. Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
+3. Click **Allow access** in Keytone, turn it on under **Input Monitoring**, then click **It's on, reopen Keytone**.
 
-## Quyền
-Cần **Input Monitoring** (Giám sát đầu vào). App chỉ đọc mã phím, không lưu, không gửi mạng.
-App ký ad-hoc nên sau mỗi lần build lại phải cấp quyền lại. Nếu đã bật mà không chạy:
-`tccutil reset ListenEvent com.huy.keytone`, mở lại app rồi cấp quyền. Có chứng chỉ ký thì dùng `SIGN_ID="..." ./build.sh` để khỏi cấp lại.
+Keytone starts at login. You can turn that off in its menu.
 
-## Mã nguồn (`Sources/Keytone`)
-- `KeyMonitor.swift`: nghe phím toàn hệ thống; bỏ qua phím giữ lặp và phím giả do bộ gõ tiếng Việt tạo ra.
-- `SoundEngine.swift`: phát mẫu (cao độ, âm lượng, trái/phải ngẫu nhiên nhẹ như bản web); nghỉ sau 30 giây không gõ.
-- `KeyMap.swift`: mã phím macOS sang vị trí và loại phím. `Catalog.swift`: đọc `Resources/catalog.json`.
-- `Model.swift`, `Views.swift`, `App.swift`: trạng thái và giao diện.
+**Updating:** macOS asks for Input Monitoring again after each update. If Keytone is already on in the list but stays silent, remove it with the **−** button and add it again.
 
-## Bản quyền
-Repo gốc không có file license; tiếng và ảnh lấy từ nhiều nguồn (ghi trong `Resources/catalog.json`). Dùng cá nhân; kiểm tra quyền trước khi phát hành hoặc bán.
+## Languages
+English, Tiếng Việt, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, हिन्दी.
+
+Keytone follows your macOS language. To pick another one, use **Language** in the menu or the globe button in the window.
+
+## Privacy
+Keytone needs Input Monitoring to know when a key is pressed. It only reads key codes to play sounds. It does not store what you type or send anything over the network.
+
+## Development
+Needs the Swift toolchain from Xcode or its command line tools.
+
+| Command | What it does |
+|---|---|
+| `./build.sh` | Builds `Keytone.app` and runs its self-test |
+| `./build.sh --install` | Also copies it to `/Applications` |
+| `./scripts/release.sh` | Packs `release/Keytone-<version>.dmg`, using the number in `VERSION` |
+| `Keytone.app/Contents/MacOS/Keytone --play` | Plays a few keys through the speakers |
+
+Builds are ad-hoc signed, so macOS asks for permission again after each one. With a signing certificate, use `SIGN_ID="..." ./build.sh` to avoid that. To reset the permission, run `tccutil reset ListenEvent com.huy.keytone`.
+
+The code is in `Sources/Keytone`:
+- `KeyMonitor.swift` listens for keys system-wide. It skips key repeats and the synthetic keys sent by input methods.
+- `SoundEngine.swift` plays the samples with small random changes in pitch, volume and panning. It sleeps after 30 seconds without typing.
+- `KeyMap.swift` maps macOS key codes to key positions. `Catalog.swift` reads `Resources/catalog.json`.
+- `L10n.swift` reads the translations in `Resources/strings.json`. To add a language, add it to both files and to `CFBundleLocalizations` in `build.sh`.
+- `Model.swift`, `Views.swift` and `App.swift` hold the state and the interface.
+
+## Credits and rights
+The sounds and pictures come from [1weiho/keytone](https://github.com/1weiho/keytone) and the sources listed in `Resources/catalog.json`. The original repository has no license file, so check the rights before you redistribute or sell anything made from them.
