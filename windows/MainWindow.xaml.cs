@@ -26,6 +26,8 @@ namespace Keytone
         {
             this.model = model;
             InitializeComponent();
+            // Keep the title bar on screen on small laptops.
+            Height = Math.Min(Height, SystemParameters.WorkArea.Height);
             Icon = BitmapFrame.Create(new Uri(System.IO.Path.Combine(Catalog.Folder, "Keytone.ico")));
             ApplicationThemeManager.ApplySystemTheme();
             SystemThemeWatcher.Watch(this, Wpf.Ui.Controls.WindowBackdropType.None, true);
