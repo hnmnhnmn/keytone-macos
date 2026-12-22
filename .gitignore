@@ -3,3 +3,5 @@
 .DS_Store
 *.iconset/
 release/
+windows/bin/
+windows/obj/

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../VERSION').Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Keytone</Product>
+    <AssemblyTitle>Keytone</AssemblyTitle>
+    <ApplicationIcon>obj/assets/Keytone.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../Resources/audio/*" LinkBase="Resources/audio" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Resources/ambience/*" LinkBase="Resources/ambience" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Resources/licenses/*" LinkBase="Resources/licenses" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Resources/catalog.json" Link="Resources/catalog.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Resources/strings.json" Link="Resources/strings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="obj/assets/previews/*.jpg" Link="Resources/previews/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="obj/assets/Keytone.ico" Link="Resources/Keytone.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
