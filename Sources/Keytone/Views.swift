@@ -218,7 +218,7 @@ struct LibraryView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Preview(id: board.id).frame(maxWidth: .infinity)
                 Text(board.title).fontWeight(.medium).lineLimit(1)
-                Text(Catalog.shared.banks[board.banks[0]]?.name ?? "").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(board.banks.compactMap { Catalog.shared.banks[$0]?.name }.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             .padding(10)
             .background(.quaternary.opacity(selected ? 0.9 : 0.4), in: .rect(cornerRadius: 12))

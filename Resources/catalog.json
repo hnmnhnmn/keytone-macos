@@ -13,6 +13,28 @@
    ]
   },
   {
+   "id": "kbsim",
+   "brand": "kbsim",
+   "name": "Switch Collection",
+   "color": "13 switches",
+   "size": "75%",
+   "banks": [
+    "kbs-cream",
+    "kbs-holypanda",
+    "kbs-alpaca",
+    "kbs-turquoise",
+    "kbs-blackink",
+    "kbs-redink",
+    "kbs-mxblack",
+    "kbs-mxbrown",
+    "kbs-mxblue",
+    "kbs-boxnavy",
+    "kbs-buckling",
+    "kbs-bluealps",
+    "kbs-topre"
+   ]
+  },
+  {
    "id": "k3max",
    "brand": "Keychron",
    "name": "K3 Max",
@@ -1325,6 +1347,110 @@
    "credit": "ComputerBase · Command Series KB7",
    "source": "https://www.computerbase.de/artikel/tastaturen/turtle-beach-kb7-kp7-review.97611/",
    "gain": 0.82
+  },
+  "kbs-cream": {
+   "name": "NovelKeys Cream",
+   "type": "Linear",
+   "color": "#e9dcb8",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-holypanda": {
+   "name": "Holy Panda",
+   "type": "Tactile",
+   "color": "#d9774a",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-alpaca": {
+   "name": "Alpaca",
+   "type": "Linear",
+   "color": "#f0a9bd",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-turquoise": {
+   "name": "Turquoise Tealios",
+   "type": "Linear",
+   "color": "#35b8b0",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-blackink": {
+   "name": "Gateron Black Ink",
+   "type": "Linear black",
+   "color": "#4a4a52",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-redink": {
+   "name": "Gateron Red Ink",
+   "type": "Linear red",
+   "color": "#c93a3a",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-mxblack": {
+   "name": "Cherry MX Black",
+   "type": "Linear black",
+   "color": "#333338",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-mxbrown": {
+   "name": "Cherry MX Brown",
+   "type": "Tactile brown",
+   "color": "#8a5a36",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-mxblue": {
+   "name": "Cherry MX Blue",
+   "type": "Clicky blue",
+   "color": "#2f7fd0",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-boxnavy": {
+   "name": "Kailh Box Navy",
+   "type": "Clicky navy",
+   "color": "#2b3f73",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-buckling": {
+   "name": "Buckling Spring",
+   "type": "Clicky",
+   "color": "#9a978c",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-bluealps": {
+   "name": "SKCM Blue Alps",
+   "type": "Clicky blue",
+   "color": "#4b8fc4",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
+  },
+  "kbs-topre": {
+   "name": "Topre",
+   "type": "Electro-capacitive",
+   "color": "#77747f",
+   "credit": "kbsim by Thomas Lai (MIT)",
+   "source": "https://github.com/tplai/kbsim",
+   "gain": 1
   }
  }
 }
