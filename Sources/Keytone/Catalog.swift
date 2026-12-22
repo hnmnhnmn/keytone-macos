@@ -11,6 +11,17 @@ struct Bank: Codable {
     let gain: Float
 }
 
+/// A background loop: `seconds` long, starting `start` seconds into its file. Made by scripts/ambience.py.
+struct Ambience: Codable, Identifiable {
+    let id: String
+    let start, seconds: Double
+
+    static let all: [Ambience] = {
+        let data = try! Data(contentsOf: Catalog.resources.appendingPathComponent("ambience/index.json"))
+        return try! JSONDecoder().decode([Ambience].self, from: data)
+    }()
+}
+
 struct Catalog: Codable {
     let boards: [Board]
     let banks: [String: Bank]

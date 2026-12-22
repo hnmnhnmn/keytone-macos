@@ -4,7 +4,9 @@ import Foundation
 enum L10n {
     enum Key: String, CaseIterable {
         case name, accessTitle, accessBody, accessUpdate, grant, openSettings, relaunch, volume, releases,
-             login, choose, quit, play, stop, enable, search, noResults, language, system
+             login, choose, quit, play, stop, enable, search, noResults, language, system,
+             background, none, onlyTyping,
+             rain, storm, ocean, fire, night, train, vinyl, beat, keys, guitar, pad
     }
 
     static let languages = ["en", "vi", "zh-Hans", "ja", "ko", "es", "fr", "de", "pt-BR", "ru", "hi"]

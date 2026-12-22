@@ -71,6 +71,29 @@ struct VolumeSlider: View {
     }
 }
 
+struct AmbiencePicker: View {
+    @Bindable var model: Model
+    var body: some View {
+        Picker(model.text(.background), selection: $model.ambience) {
+            Text(model.text(.none)).tag("")
+            ForEach(Ambience.all) { a in
+                Text(L10n.Key(rawValue: a.id).map { model.text($0) } ?? a.id).tag(a.id)
+            }
+        }
+    }
+}
+
+struct AmbienceVolume: View {
+    @Bindable var model: Model
+    var body: some View {
+        HStack {
+            Image(systemName: "cloud.rain").frame(width: 20)
+            Slider(value: $model.ambienceVolume, in: 0...1)
+                .accessibilityLabel("\(model.text(.background)), \(model.text(.volume))")
+        }
+    }
+}
+
 struct LanguagePicker: View {
     @Bindable var model: Model
     var body: some View {
@@ -98,6 +121,13 @@ struct MenuPanel: View {
             }
             VolumeSlider(model: model)
             Toggle(model.text(.releases), isOn: $model.releases)
+            Divider()
+            AmbiencePicker(model: model)
+            if !model.ambience.isEmpty {
+                AmbienceVolume(model: model)
+                Toggle(model.text(.onlyTyping), isOn: $model.ambienceTyping)
+            }
+            Divider()
             Toggle(model.text(.login), isOn: Binding(get: { model.launchAtLogin }, set: { model.setLaunchAtLogin($0) }))
             LanguagePicker(model: model)
             if let error = model.loginError { Text(error).font(.caption).foregroundStyle(.red) }
@@ -169,6 +199,14 @@ struct LibraryView: View {
             .overlay(alignment: .topTrailing) {
                 Menu { LanguagePicker(model: model).pickerStyle(.inline) } label: { Image(systemName: "globe") }
                     .fixedSize().accessibilityLabel(model.text(.language)).help(model.text(.language))
+            }
+            HStack(spacing: 16) {
+                AmbiencePicker(model: model).fixedSize()
+                if !model.ambience.isEmpty {
+                    AmbienceVolume(model: model).frame(maxWidth: 150)
+                    Toggle(model.text(.onlyTyping), isOn: $model.ambienceTyping)
+                }
+                Spacer(minLength: 0)
             }
             TextField(model.text(.search), text: $search).textFieldStyle(.roundedBorder)
         }

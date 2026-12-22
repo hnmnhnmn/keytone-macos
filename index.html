@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keytone sound test</title>
+<meta name="description" content="Type to hear 71 mechanical keyboards in your browser, add rain or lofi, then get the Mac app that plays them in every app.">
+<meta property="og:title" content="Keytone sound test">
+<meta property="og:description" content="Type to hear 71 mechanical keyboards, then get the Mac app.">
+<meta property="og:image" content="https://hnmnhnmn.github.io/keytone-macos/docs/keytone.png">
+<link rel="icon" href="docs/icon.png">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#9fdfc6,#123b30);--bg:light-dark(#fff,#0f1614);--ink:light-dark(#14211c,#e9f5ef);--soft:light-dark(#43564e,#a3bab0);--tile:light-dark(#eef4f1,#1b2622);--key:light-dark(#fff,#2a3a34);--edge:light-dark(#c3d6cd,#08110e);--case:light-dark(#1d2b26,#050a08);--hit:#ef594a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:24px max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+.field{background:var(--field)}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:28px}
+nav img{width:32px;height:32px}
+nav b{margin-right:auto;font-size:18px}
+a{color:inherit;text-underline-offset:3px}
+h1,h2{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:30px}
+p{margin:10px 0 0}
+button,select,input,.get{font:inherit;color:inherit;border-radius:10px}
+button,select,.text{min-height:44px;border:0;background:var(--key);padding:8px 14px}
+button{cursor:pointer}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.now{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;margin:28px 0 20px}
+.now img{width:100%;border-radius:12px;display:block}
+.now h2{font-size:26px}
+.now small{font-size:15px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px}
+.row label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=range]{width:130px;accent-color:var(--ink)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+#kb{background:var(--case);padding:1.2%;border-radius:14px;display:grid;gap:clamp(2px,.5vw,6px);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#kb div{display:flex;gap:clamp(2px,.5vw,6px)}
+#kb span{flex:var(--w) 1 0;height:clamp(30px,5vw,54px);display:grid;place-items:center;overflow:hidden;background:var(--key);border-radius:clamp(3px,.6vw,8px);box-shadow:inset 0 -3px var(--edge);font-size:clamp(9px,1.2vw,14px);cursor:pointer}
+#kb .on{background:var(--hit);color:#fff;box-shadow:none;transform:translateY(2px)}
+.text{width:100%;margin-top:14px;font-size:16px}
+fieldset{border:0;padding:0;margin:22px 0 0}
+legend{padding:0;font-weight:600;margin-bottom:10px}
+#ambience{display:flex;flex-wrap:wrap;gap:8px}
+#ambience button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#status{min-height:24px;font-size:15px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.top .text{width:320px;max-width:100%;margin:0;background:var(--tile)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
+#list button{text-align:left;background:var(--tile);padding:10px;border:3px solid transparent}
+#list button[aria-pressed=true]{border-color:var(--ink)}
+#list img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block;margin-bottom:8px;background:#f3f3f3}
+#list b,#list small{display:block;overflow-wrap:anywhere}
+#list small{color:var(--soft);font-size:14px}
+footer{color:var(--soft);font-size:15px}
+@media(max-width:600px){.now{grid-template-columns:104px 1fr;gap:14px;align-items:start}.now .row{grid-column:1/-1;margin:0}#list{grid-template-columns:1fr 1fr;gap:10px}#kb div:first-child{display:none}#kb span{height:40px}}
+</style>
+</head>
+<body>
+<header class="band field"><div class="in">
+  <nav><img src="docs/icon.png" alt=""><b>Keytone</b><a href="https://github.com/hnmnhnmn/keytone-macos">GitHub</a><a class="get" href="https://github.com/hnmnhnmn/keytone-macos/releases/latest">Download for Mac</a></nav>
+  <h1>Type to hear it</h1>
+  <p>Press any key, or tap the keyboard below. The Mac app plays the same sounds in every app you type in.</p>
+  <section class="now" aria-label="Selected keyboard">
+    <img id="photo" src="Resources/previews/air75.webp" alt="">
+    <div><h2 id="name">NuPhy Air75 V3</h2><small id="about">Nova White, 75%</small></div>
+    <div class="row" style="grid-column:1/-1;margin:0">
+      <label>Switch <select id="bank"></select></label>
+      <button id="listen">Listen</button>
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.74"></label>
+      <label><input id="releases" type="checkbox" checked> Key release sound</label>
+    </div>
+  </section>
+  <div id="kb" aria-hidden="true"></div>
+  <input class="text" id="try" aria-label="Type here to hear the keyboard" placeholder="Type something here" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <fieldset>
+    <legend>Add a background sound</legend>
+    <div id="ambience"></div>
+    <div class="row">
+      <label>Background volume <input id="ambVolume" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+      <label><input id="onlyTyping" type="checkbox" checked> Only while typing</label>
+    </div>
+  </fieldset>
+  <p id="status" role="status"></p>
+</div></header>
+<main class="band"><div class="in">
+  <div class="top"><h2>Choose a keyboard</h2><input class="text" id="search" type="search" aria-label="Search keyboards" placeholder="Search by brand, name or switch"></div>
+  <div id="list"></div>
+  <p id="none" hidden>No keyboards found</p>
+</div></main>
+<footer class="band"><div class="in">
+  <p>Selected sound: <a id="credit" href="#"></a>. Sounds and pictures come from <a href="https://github.com/1weiho/keytone">1weiho/keytone</a> and the sources it lists.</p>
+  <p>The app needs macOS 14 or later. This page does not store or send what you type.</p>
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+// Same layout, slices, pitch and panning as KeyMap.swift and SoundEngine.swift.
+const rows = [
+  'Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15',
+  'Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal Backspace:2 PageUp',
+  'Tab:1.5 KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight Backslash:1.5 PageDown',
+  'CapsLock:1.75 KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote Enter:2.25 Home',
+  'ShiftLeft:2.25 KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash ShiftRight:1.75 ArrowUp End',
+  'ControlLeft:1.25 AltLeft:1.25 MetaLeft:1.25 Space:6.25 MetaRight AltRight ControlRight ArrowLeft ArrowDown ArrowRight'];
+const label = {Escape:'esc',Backquote:'`',Minus:'-',Equal:'=',Backspace:'⌫',PageUp:'⇞',PageDown:'⇟',Tab:'⇥',BracketLeft:'[',BracketRight:']',Backslash:'\\',CapsLock:'⇪',Semicolon:';',Quote:"'",Enter:'↩',Home:'↖',End:'↘',ShiftLeft:'⇧',ShiftRight:'⇧',Comma:',',Period:'.',Slash:'/',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ControlLeft:'⌃',ControlRight:'⌃',AltLeft:'⌥',AltRight:'⌥',MetaLeft:'⌘',MetaRight:'⌘',Space:''};
+const keys = {};
+const make = (code, pan, wide) => ({code, pan, wide, space: code === 'Space', hash: [...code].reduce((h, c) => h * 31 + c.charCodeAt(0), 0) >>> 0});
+for (const row of rows) {
+  let x = 0;
+  const line = document.createElement('div');
+  for (const item of row.split(' ')) {
+    const [code, w = 1] = item.split(':'), width = +w, el = document.createElement('span');
+    el.style.setProperty('--w', width);
+    el.dataset.code = code;
+    el.textContent = label[code] ?? code.replace(/^(Key|Digit)/, '');
+    line.append(el);
+    keys[code] = {...make(code, ((x + width / 2) / 16 - .5) * .8, width >= 1.7), el};
+    x += width;
+  }
+  $('kb').append(line);
+}
+
+let catalog, ambience, board, bank, sample, ctx, out, volume, demo = 0;
+const loads = {}, rand = (a, b) => a + Math.random() * (b - a), pick = n => Math.floor(Math.random() * n);
+
+const load = id => loads[id] ??= fetch(`Resources/audio/${id}.wav`)
+  .then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })
+  .then(b => new OfflineAudioContext(1, 1, 44100).decodeAudioData(b))
+  .catch(e => { delete loads[id]; throw e; });
+
+// Browsers only allow sound after a click or key press, so this runs inside one.
+function wake() {
+  if (!ctx) {
+    ctx = new AudioContext({latencyHint: 'interactive'});
+    volume = ctx.createGain();
+    volume.gain.value = $('volume').value;
+    out = ctx.createDynamicsCompressor();
+    out.threshold.value = -8; out.knee.value = 0; out.ratio.value = 6; out.attack.value = .002; out.release.value = .08;
+    volume.connect(out).connect(ctx.destination);
+  }
+  if (ctx.state !== 'running') ctx.resume();
+}
+
+function play(key, up) {
+  wake();
+  if (!sample || (up && !$('releases').checked)) return;
+  const slice = up ? 8 + (key.hash + pick(4)) % 4 : key.space ? 14 + pick(2) : key.wide ? 12 + pick(2) : (key.hash + pick(3)) % 8;
+  const src = ctx.createBufferSource(), gain = ctx.createGain(), pan = ctx.createStereoPanner();
+  src.buffer = sample;
+  src.playbackRate.value = (key.space ? .9 : key.wide ? .952 : 1) + (key.hash % 19 - 9) * .004 + rand(-.022, .022) + (up ? .065 : 0);
+  gain.gain.value = catalog.banks[bank].gain * (up ? .32 : key.space ? 1.06 : .9) * rand(.94, 1.05);
+  pan.pan.value = key.pan;
+  src.connect(gain).connect(pan).connect(volume);
+  src.start(0, slice * .1, .096);
+}
+
+// Background loops: they fade in with the first key and out five seconds after the last one.
+let amb = '', loop, ambOn = false, ambTimer;
+const loops = {};
+const ambTo = (v, t) => loop?.gain.gain.setTargetAtTime(v * 2, ctx.currentTime, t);
+function touch() {
+  if (!loop) return;
+  clearTimeout(ambTimer);
+  if (!ambOn) { ambOn = true; ambTo(+$('ambVolume').value, .35); }
+  if ($('onlyTyping').checked) ambTimer = setTimeout(() => { ambOn = false; ambTo(0, .9); }, 5000);
+}
+async function background(id) {
+  wake();
+  amb = id;
+  for (const el of $('ambience').children) el.setAttribute('aria-pressed', el.dataset.id === id);
+  if (loop) { const old = loop; ambTo(0, .1); old.src.stop(ctx.currentTime + 1); loop = null; }
+  clearTimeout(ambTimer); ambOn = false;
+  if (!id) return;
+  try {
+    const buffer = await (loops[id] ??= fetch(`Resources/ambience/${id}.m4a`)
+      .then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)));
+    if (amb !== id || loop) return;
+    const a = ambience.find(a => a.id === id), src = ctx.createBufferSource(), gain = ctx.createGain();
+    gain.gain.value = 0;
+    src.buffer = buffer; src.loop = true; src.loopStart = a.start; src.loopEnd = a.start + a.seconds;
+    src.connect(gain).connect(ctx.destination);
+    src.start(0, a.start);
+    loop = {src, gain};
+    $('status').textContent = '';
+    touch();
+  } catch { delete loops[id]; if (amb === id) $('status').textContent = 'This background did not load. Check your connection and choose it again.'; }
+}
+$('ambVolume').oninput = () => { if (ambOn) ambTo(+$('ambVolume').value, .05); else touch(); };
+$('onlyTyping').onchange = touch;
+
+const held = new Set();
+function press(code) {
+  if (held.has(code)) return;
+  const key = keys[code] ??= make(code, 0, false);
+  held.add(code); key.el?.classList.add('on'); play(key); touch();
+}
+function release(code) {
+  if (!held.delete(code)) return;
+  keys[code].el?.classList.remove('on'); play(keys[code], true);
+}
+const releaseAll = () => [...held].forEach(release);
+
+async function type(text) {
+  const run = ++demo, wait = (a, b) => new Promise(r => setTimeout(r, rand(a, b)));
+  $('listen').textContent = 'Stop';
+  for (const c of text) {
+    const code = c === ' ' ? 'Space' : c === '\n' ? 'Enter' : 'Key' + c.toUpperCase();
+    await wait(45, 95); if (run !== demo) return;
+    press(code);
+    await wait(40, 65); release(code); if (run !== demo) return;
+  }
+  stop();
+}
+function stop() { demo++; $('listen').textContent = 'Listen'; }
+
+async function select(b, id = b.banks[0], preview) {
+  const same = board === b;
+  board = b; bank = id;
+  const k = catalog.banks[id];
+  history.replaceState(null, '', `#${b.id}/${id}`);
+  if (!same) {
+    $('photo').src = `Resources/previews/${b.id}.webp`;
+    $('name').textContent = `${b.brand} ${b.name}`;
+    $('about').textContent = `${b.color}, ${b.size}`;
+    $('bank').replaceChildren(...b.banks.map(i => new Option(catalog.banks[i].name, i)));
+    for (const el of $('list').children) el.setAttribute('aria-pressed', el.dataset.id === b.id);
+  }
+  $('bank').value = id;
+  $('credit').textContent = k.credit; $('credit').href = k.source;
+  $('kb').style.setProperty('--hit', k.color);
+  stop();
+  try {
+    const s = await load(id);
+    if (bank !== id || board !== b) return;
+    sample = s; $('status').textContent = '';
+    if (preview) type('hello');
+  } catch { if (bank === id) $('status').textContent = 'This sound did not load. Check your connection and choose the keyboard again.'; }
+}
+
+let handled = false;
+addEventListener('keydown', e => {
+  handled = !!e.code && e.code !== 'Unidentified';
+  if (!handled || e.repeat) return;
+  if (demo && $('listen').textContent === 'Stop') stop();
+  // Keep the page still, and Firefox's quick find closed, while someone types on the page itself.
+  if (e.target === document.body && !e.metaKey && !e.ctrlKey && !e.altKey && ['Space', 'Slash', 'Quote'].includes(e.code)) e.preventDefault();
+  press(e.code);
+});
+addEventListener('keyup', e => {
+  // macOS sends no key up for keys held together with Command.
+  if (e.code.startsWith('Meta')) releaseAll(); else release(e.code);
+});
+addEventListener('blur', releaseAll);
+// Phone keyboards do not say which key was pressed, so use the letter that arrived.
+addEventListener('input', e => {
+  if (handled || !e.inputType) return;
+  const c = (e.data ?? '').slice(-1).toUpperCase();
+  const code = e.inputType.startsWith('delete') ? 'Backspace' : c === ' ' ? 'Space' : /[A-Z]/.test(c) ? 'Key' + c : /\d/.test(c) ? 'Digit' + c : 'Period';
+  press(code); setTimeout(() => release(code), 60);
+});
+
+const touches = new Map();
+$('kb').addEventListener('pointerdown', e => {
+  const code = e.target.dataset.code;
+  if (!code) return;
+  e.preventDefault(); stop();
+  touches.set(e.pointerId, code); press(code);
+});
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => {
+  // Mobile Safari unlocks sound when a touch ends, not when it starts.
+  if (ctx) wake();
+  if (touches.has(e.pointerId)) { release(touches.get(e.pointerId)); touches.delete(e.pointerId); }
+});
+
+$('volume').oninput = () => { if (volume) volume.gain.value = $('volume').value; };
+$('bank').onchange = () => { wake(); select(board, $('bank').value, true); };
+$('listen').onclick = () => {
+  wake();
+  if ($('listen').textContent === 'Stop') stop(); else type('the quick brown fox jumps over the lazy dog\n');
+};
+$('search').addEventListener('input', () => {
+  const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const el of $('list').children) { el.hidden = !words.every(w => el.dataset.find.includes(w)); shown += !el.hidden; }
+  $('none').hidden = shown > 0;
+});
+
+const json = p => fetch(p).then(r => r.json());
+Promise.all(['Resources/catalog.json', 'Resources/ambience/index.json', 'Resources/strings.json'].map(json)).then(([c, a, text]) => {
+  catalog = c; ambience = a;
+  $('ambience').append(...['', ...a.map(a => a.id)].map(id => {
+    const el = document.createElement('button');
+    el.dataset.id = id; el.textContent = text.en[id || 'none'];
+    el.setAttribute('aria-pressed', !id);
+    el.onclick = () => background(id);
+    return el;
+  }));
+  $('list').append(...c.boards.map(b => {
+    const el = document.createElement('button'), img = new Image(), name = document.createElement('b'), sw = document.createElement('small');
+    el.dataset.id = b.id;
+    el.dataset.find = [b.brand, b.name, b.color, b.size, ...b.banks.flatMap(i => [c.banks[i].name, c.banks[i].type])].join(' ').toLowerCase();
+    img.loading = 'lazy'; img.alt = ''; img.src = `Resources/previews/${b.id}.webp`;
+    name.textContent = `${b.brand} ${b.name}`; sw.textContent = b.banks.map(i => c.banks[i].name).join(', ');
+    el.append(img, name, sw);
+    el.onclick = () => { wake(); select(b, undefined, true); };
+    return el;
+  }));
+  const [id, k] = location.hash.slice(1).split('/'), b = c.boards.find(b => b.id === id) ?? c.boards[0];
+  select(b, b.banks.includes(k) ? k : b.banks[0]);
+}).catch(() => { $('status').textContent = 'The keyboards did not load. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>

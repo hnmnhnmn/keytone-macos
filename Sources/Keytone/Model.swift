@@ -11,9 +11,13 @@ final class Model {
     private(set) var granted = false
     private(set) var asked = false
     private(set) var demo = false
-    var enabled: Bool { didSet { save(enabled, "enabled"); gate.set(enabled, releases) } }
+    var enabled: Bool { didSet { save(enabled, "enabled"); gate.set(enabled, releases); setAmbience() } }
     var releases: Bool { didSet { save(releases, "releases"); gate.set(enabled, releases) } }
     var volume: Double { didSet { save(volume, "volume"); engine.setVolume(Float(volume)) } }
+    /// Background sound id. Empty: none.
+    var ambience: String { didSet { save(ambience, "ambience"); setAmbience(); engine.touch() } }
+    var ambienceVolume: Double { didSet { save(ambienceVolume, "ambienceVolume"); setAmbience(); engine.touch() } }
+    var ambienceTyping: Bool { didSet { save(ambienceTyping, "ambienceTyping"); setAmbience() } }
     var loginError: String?
     /// Empty follows macOS.
     var language: String { didSet { save(language, "language") } }
@@ -34,7 +38,7 @@ final class Model {
 
     private init() {
         let d = UserDefaults.standard, catalog = Catalog.shared
-        d.register(defaults: ["enabled": true, "releases": true, "volume": 0.74])
+        d.register(defaults: ["enabled": true, "releases": true, "volume": 0.74, "ambienceVolume": 0.5, "ambienceTyping": true])
         let board = catalog.boards.first { $0.id == d.string(forKey: "board") } ?? catalog.boards[0]
         self.board = board
         let saved = d.string(forKey: "bank") ?? ""
@@ -44,8 +48,13 @@ final class Model {
         enabled = d.bool(forKey: "enabled")
         releases = d.bool(forKey: "releases")
         volume = d.double(forKey: "volume")
+        let loop = d.string(forKey: "ambience") ?? ""
+        ambience = Ambience.all.contains { $0.id == loop } ? loop : ""
+        ambienceVolume = d.double(forKey: "ambienceVolume")
+        ambienceTyping = d.bool(forKey: "ambienceTyping")
         engine.setVolume(Float(volume))
         engine.select(bank)
+        setAmbience()
         gate.set(enabled, releases)
         let engine = engine, gate = gate
         monitor = KeyMonitor { code, up in
@@ -60,6 +69,10 @@ final class Model {
                 }
             }
         }
+    }
+
+    private func setAmbience() {
+        engine.setAmbience(ambience, volume: Float(ambienceVolume), always: !ambienceTyping, on: enabled)
     }
 
     private func save(_ value: Any, _ key: String) { UserDefaults.standard.set(value, forKey: key) }

@@ -26,13 +26,32 @@ func selfTest() -> Bool {
         let tail = peak()
         if max(tail.0, tail.1) > 0 { failures.append("\(bank): voice did not end") }
     }
+    for a in Ambience.all {
+        let engine = SoundEngine()
+        engine.offline = true
+        guard engine.selectAmbienceNow(a.id) else { failures.append("\(a.id): not loaded"); continue }
+        func level(_ seconds: Double) -> Float {
+            var top: Float = 0
+            for _ in 0..<Int(seconds * SoundEngine.rate / Double(frames)) {
+                engine.render(frames, l, r)
+                for f in 0..<frames { top = max(top, abs(l[f]), abs(r[f])) }
+            }
+            return top
+        }
+        if level(1) > 0 { failures.append("\(a.id): plays before typing") }
+        engine.touch()
+        let on = level(4)
+        if on < 0.03 || on >= 1 { failures.append("\(a.id): level \(on)") }
+        _ = level(12)
+        if level(1) > 0 { failures.append("\(a.id): does not stop after typing") }
+    }
     for b in Catalog.shared.boards where Catalog.preview(b.id).size.width == 0 { failures.append("\(b.id): no preview") }
     for language in L10n.languages {
         for key in L10n.Key.allCases where (L10n.table[language]?[key.rawValue] ?? "").isEmpty {
             failures.append("\(language): missing text \(key.rawValue)")
         }
     }
-    print("languages \(L10n.languages.count), banks \(Catalog.shared.banks.count), boards \(Catalog.shared.boards.count), keys \(KeyMap.keys.count), peak \(quietest)...\(loudest)")
+    print("languages \(L10n.languages.count), ambience \(Ambience.all.count), banks \(Catalog.shared.banks.count), boards \(Catalog.shared.boards.count), keys \(KeyMap.keys.count), peak \(quietest)...\(loudest)")
     print(failures.isEmpty ? "PASS" : "FAIL\n" + failures.joined(separator: "\n"))
     return failures.isEmpty
 }

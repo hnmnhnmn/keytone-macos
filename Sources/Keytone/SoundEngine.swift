@@ -14,7 +14,24 @@ final class SoundEngine {
         let left, right: Float
     }
     private struct Sample { let data: UnsafeMutablePointer<Float>; let count: Int; let gain: Float }
+    /// One background loop, freed when nothing plays it any more.
+    private final class Loop {
+        let left, right: UnsafeMutablePointer<Float>
+        let count: Int
+        init(count: Int) {
+            self.count = count
+            left = .allocate(capacity: count)
+            right = .allocate(capacity: count)
+        }
+        deinit { left.deallocate(); right.deallocate() }
+    }
     private struct Shared {
+        var loop: Loop?
+        var loopID = ""
+        var loopVolume: Float = 0.5
+        var loopAlways = false
+        var loopOn = true
+        var touched = false
         var pending: [Voice] = []
         var volume: Float = 0.74
         var sample: Sample?
@@ -28,12 +45,19 @@ final class SoundEngine {
     private let queue = DispatchQueue(label: "keytone.audio", qos: .userInteractive)
     private let engine = AVAudioEngine()
     private var samples: [String: Sample] = [:]  // Only used on `queue`. Never freed: voices may point at them.
+    private var loadedLoop = ""  // Only used on `queue`.
     private var idle: DispatchSourceTimer?
 
     // Render thread only.
     private var voices: [Voice] = []
     private var volume: Float = 0.74
     private var envelope: Float = 0
+    private var loop: Loop?
+    private var loopPos = 0
+    private var loopGain: Float = 0
+    private var loopTarget: Float = 0
+    private var loopAlways = false
+    private var quiet = Int.max / 2  // Frames since the last key.
 
     init() {
         voices.reserveCapacity(64)
@@ -55,7 +79,7 @@ final class SoundEngine {
                 self.engine.stop()
                 self.engine.connect(self.engine.mainMixerNode, to: self.engine.outputNode, format: nil)
                 self.shared.withLockUnchecked { $0.running = false }
-                if self.shared.withLockUnchecked({ -$0.lastPlay.timeIntervalSinceNow < 5 }) { self.start() }
+                if self.shared.withLockUnchecked({ Self.constant($0) || -$0.lastPlay.timeIntervalSinceNow < 5 }) { self.start() }
             }
         }
         // A running engine keeps the Mac awake, so pause it when nobody is typing.
@@ -64,7 +88,7 @@ final class SoundEngine {
         timer.setEventHandler { [weak self] in
             guard let self else { return }
             let stop = self.shared.withLockUnchecked { s -> Bool in
-                guard s.running, -s.lastPlay.timeIntervalSinceNow > 30 else { return false }
+                guard s.running, !Self.constant(s), -s.lastPlay.timeIntervalSinceNow > 30 else { return false }
                 s.running = false
                 return true
             }
@@ -87,6 +111,69 @@ final class SoundEngine {
         }
     }
 
+    private static func constant(_ s: Shared) -> Bool { s.loop != nil && s.loopAlways && s.loopOn && s.loopVolume > 0 }
+
+    /// Background sound under the typing. Empty id: none. `always` keeps it on, otherwise it follows the keys.
+    func setAmbience(_ id: String, volume: Float, always: Bool, on: Bool) {
+        shared.withLockUnchecked { s in
+            s.loopVolume = volume; s.loopAlways = always; s.loopOn = on
+            if s.loopID != id { s.loopID = id }
+        }
+        queue.async { [self] in
+            guard shared.withLockUnchecked({ $0.loopID == id }) else { return }
+            if loadedLoop != id {
+                loadedLoop = id
+                let next = Ambience.all.first { $0.id == id }.flatMap(loadLoop)
+                let old = shared.withLockUnchecked { s -> Loop? in
+                    defer { s.loop = next }
+                    return s.loop
+                }
+                // The audio thread may still hold the old one: let it go here, not there.
+                if let old { queue.asyncAfter(deadline: .now() + 2) { withExtendedLifetime(old) {} } }
+            }
+            if !offline, shared.withLockUnchecked({ Self.constant($0) }) { start() }
+        }
+    }
+
+    /// Let the background sound play for a moment, as if a key was pressed.
+    func touch() {
+        let wake = shared.withLockUnchecked { s -> Bool in
+            guard s.loopOn, !s.loopID.isEmpty, s.loopVolume > 0 else { return false }
+            s.touched = true
+            s.lastPlay = Date()
+            return !s.running
+        }
+        if wake && !offline { queue.async { self.start() } }
+    }
+
+    func selectAmbienceNow(_ id: String) -> Bool {
+        setAmbience(id, volume: 1, always: false, on: true)
+        return queue.sync { shared.withLockUnchecked { $0.loop != nil } }
+    }
+
+    private func loadLoop(_ a: Ambience) -> Loop? {
+        let url = Catalog.resources.appendingPathComponent("ambience/\(a.id).m4a")
+        let count = Int(a.seconds * Self.rate)
+        guard let file = try? AVAudioFile(forReading: url), file.processingFormat.sampleRate == Self.rate,
+              file.processingFormat.channelCount == 2, file.length >= Int64(a.start * Self.rate) + Int64(count),
+              let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(count))
+        else {
+            NSLog("Keytone: cannot load ambience \(a.id)")
+            return nil
+        }
+        file.framePosition = Int64(a.start * Self.rate)
+        let loop = Loop(count: count)
+        var done = 0
+        while done < count {
+            guard (try? file.read(into: buffer, frameCount: AVAudioFrameCount(count - done))) != nil, buffer.frameLength > 0 else { return nil }
+            let n = min(Int(buffer.frameLength), count - done)
+            (loop.left + done).update(from: buffer.floatChannelData![0], count: n)
+            (loop.right + done).update(from: buffer.floatChannelData![1], count: n)
+            done += n
+        }
+        return loop
+    }
+
     /// Load synchronously (self test).
     func selectNow(_ bank: String) -> Bool {
         select(bank)
@@ -94,6 +181,7 @@ final class SoundEngine {
     }
 
     func play(_ key: Key, up: Bool = false) {
+        if !up { touch() }
         let wake = shared.withLockUnchecked { s -> Bool in
             guard s.volume > 0, let sample = s.sample, s.pending.count < 32 else { return false }
             let voice = Self.voice(key, up: up, sample: sample)
@@ -162,6 +250,13 @@ final class SoundEngine {
             for v in s.pending where voices.count < 64 { voices.append(v) }
             s.pending.removeAll(keepingCapacity: true)
             volume = s.volume
+            if s.touched { quiet = 0; s.touched = false }
+            loopTarget = s.loopOn ? s.loopVolume : 0
+            loopAlways = s.loopAlways
+            if loop !== s.loop {
+                // Fade out before switching to another loop.
+                if loop == nil || loopGain < 0.001 { loop = s.loop; loopPos = 0; loopGain = 0 } else { loopTarget = 0 }
+            }
         }
         left.update(repeating: 0, count: frames)
         right.update(repeating: 0, count: frames)
@@ -188,6 +283,24 @@ final class SoundEngine {
             let gain = makeup * (envelope > threshold ? pow(envelope / threshold, -5 / 6) : 1)
             left[f] = max(-1, min(1, l * gain))
             right[f] = max(-1, min(1, r * gain))
+        }
+        renderLoop(frames, left, right)
+    }
+
+    /// Fades in with the first key and out again five seconds after the last one.
+    private func renderLoop(_ frames: Int, _ left: UnsafeMutablePointer<Float>, _ right: UnsafeMutablePointer<Float>) {
+        quiet += quiet < Int.max / 2 ? frames : 0
+        guard let loop else { return }
+        let target = loopAlways || quiet < Int(5 * Self.rate) ? loopTarget : 0
+        if target == 0 && loopGain < 0.0005 { loopGain = 0; return }
+        // Time constants: 0.35 s in, 0.9 s out, quicker when the loop was changed or turned off.
+        let step: Float = target > loopGain ? 0.000065 : loopTarget == 0 ? 0.0002 : 0.000025
+        for f in 0..<frames {
+            loopGain += (target - loopGain) * step
+            left[f] = max(-1, min(1, left[f] + loop.left[loopPos] * loopGain * 2))
+            right[f] = max(-1, min(1, right[f] + loop.right[loopPos] * loopGain * 2))
+            loopPos += 1
+            if loopPos == loop.count { loopPos = 0 }
         }
     }
 }

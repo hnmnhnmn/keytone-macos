@@ -1,0 +1,57 @@
+[
+ {
+  "id": "rain",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "storm",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "ocean",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "fire",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "night",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "train",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "vinyl",
+  "start": 0.25,
+  "seconds": 48.0
+ },
+ {
+  "id": "beat",
+  "start": 0.25,
+  "seconds": 51.2
+ },
+ {
+  "id": "keys",
+  "start": 0.25,
+  "seconds": 51.2
+ },
+ {
+  "id": "guitar",
+  "start": 0.25,
+  "seconds": 51.2
+ },
+ {
+  "id": "pad",
+  "start": 0.25,
+  "seconds": 51.2
+ }
+]
