@@ -15,6 +15,12 @@ Keytone starts at login. You can turn that off in its menu.
 
 **Updating:** macOS asks for Input Monitoring again after each update. If Keytone is already on in the list but stays silent, remove it with the **−** button and add it again.
 
+If that does not help, run this in Terminal, then click **Allow access** in Keytone again:
+
+```sh
+tccutil reset ListenEvent com.huy.keytone
+```
+
 ## Languages
 English, Tiếng Việt, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, हिन्दी.
 
@@ -33,7 +39,7 @@ Needs the Swift toolchain from Xcode or its command line tools.
 | `./scripts/release.sh` | Packs `release/Keytone-<version>.dmg`, using the number in `VERSION` |
 | `Keytone.app/Contents/MacOS/Keytone --play` | Plays a few keys through the speakers |
 
-Builds are ad-hoc signed, so macOS asks for permission again after each one. With a signing certificate, use `SIGN_ID="..." ./build.sh` to avoid that. To reset the permission, run `tccutil reset ListenEvent com.huy.keytone`.
+Builds are ad-hoc signed, so macOS asks for permission again after each one. With a signing certificate, use `SIGN_ID="..." ./build.sh` to avoid that.
 
 The code is in `Sources/Keytone`:
 - `KeyMonitor.swift` listens for keys system-wide. It skips key repeats and the synthetic keys sent by input methods.
