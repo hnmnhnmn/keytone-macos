@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_: Notification) {
         let first = !UserDefaults.standard.bool(forKey: "launched")
         UserDefaults.standard.set(true, forKey: "launched")
+        Model.shared.setLoginDefault()
         if first || !Model.shared.granted { showLibrary() }
     }
 

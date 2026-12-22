@@ -22,7 +22,7 @@ struct AccessNotice: View {
         if !model.granted {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Cần quyền Giám sát đầu vào").font(.headline)
-                Text("Bật Keytone trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Giám sát đầu vào (Input Monitoring). App chỉ đọc mã phím để phát tiếng, không lưu nội dung bạn gõ.")
+                Text("Bật Keytone trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Giám sát đầu vào (Input Monitoring). App chỉ đọc mã phím để phát tiếng, không lưu nội dung bạn gõ. Nếu vừa cập nhật app mà Keytone đã bật sẵn, hãy xoá nó bằng nút − rồi thêm lại.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Button(model.asked ? "Mở Cài đặt" : "Cấp quyền") { model.requestAccess() }
@@ -82,7 +82,7 @@ struct MenuPanel: View {
             }
             VolumeSlider(model: model)
             Toggle("Tiếng khi nhả phím", isOn: $model.releases)
-            Toggle("Mở cùng macOS", isOn: Binding(get: { model.launchAtLogin }, set: { model.launchAtLogin = $0 }))
+            Toggle("Tự chạy khi bật máy", isOn: Binding(get: { model.launchAtLogin }, set: { model.setLaunchAtLogin($0) }))
             if let error = model.loginError { Text(error).font(.caption).foregroundStyle(.red) }
             Divider()
             HStack {

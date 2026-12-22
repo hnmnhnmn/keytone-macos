@@ -107,13 +107,20 @@ final class Model {
         NSApp.terminate(nil)
     }
 
-    var launchAtLogin: Bool {
-        get { SMAppService.mainApp.status == .enabled }
-        set {
-            do {
-                if newValue { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
-                loginError = nil
-            } catch { loginError = error.localizedDescription }
-        }
+    private(set) var launchAtLogin = SMAppService.mainApp.status == .enabled
+
+    func setLaunchAtLogin(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            loginError = nil
+        } catch { loginError = error.localizedDescription }
+        launchAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    /// On by default, once, and only for an installed copy (not one opened from the disk image).
+    func setLoginDefault() {
+        guard Bundle.main.bundlePath.contains("/Applications/"), !UserDefaults.standard.bool(forKey: "loginSet") else { return }
+        save(true, "loginSet")
+        if !launchAtLogin { setLaunchAtLogin(true) }
     }
 }

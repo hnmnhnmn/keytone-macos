@@ -2,6 +2,15 @@
 
 App menu bar (Swift, macOS 14+): gõ phím ở bất kỳ app nào cũng phát tiếng bàn phím cơ. 71 bàn phím, 76 bộ tiếng, lấy từ [1weiho/keytone](https://github.com/1weiho/keytone).
 
+## Cài đặt
+1. Mở `Keytone-<phiên bản>.dmg`, kéo **Keytone** vào **Applications**, rồi mở từ đó.
+2. App chưa có chứng thực của Apple nên lần đầu macOS sẽ chặn: vào **System Settings › Privacy & Security**, kéo xuống bấm **Open Anyway**.
+3. Bấm **Cấp quyền** trong app, bật Keytone ở **Input Monitoring**, rồi bấm **Đã bật, mở lại app**.
+
+Keytone tự chạy khi bật máy; tắt được trong menu của app. Cần macOS 14 trở lên, chạy trên cả Apple Silicon và Intel.
+
+## Phát triển
+- `./scripts/release.sh`: build và đóng gói `release/Keytone-<phiên bản>.dmg` (số phiên bản ở file `VERSION`).
 - `./build.sh`: build `Keytone.app` và tự kiểm tra (`--selftest`).
 - `./build.sh --install`: build rồi chép vào `/Applications`.
 - `Keytone.app/Contents/MacOS/Keytone --play`: phát thử vài phím qua loa.
