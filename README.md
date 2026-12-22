@@ -17,7 +17,7 @@ Mechanical keyboard sounds for everything you type, in any app. Keytone is a nat
 
 Keytone starts at login. You can turn that off in its menu.
 
-**Updating:** macOS asks for Input Monitoring again after each update. Repeat step 3. Keytone removes the entry of the old version by itself.
+**Updating:** when you update from 1.4.0 or earlier, macOS asks for Input Monitoring once more, so repeat step 3. Later updates keep the permission.
 
 ## Install on Windows
 1. Open `Keytone-Setup-<version>.exe`. It installs for your account only and needs no administrator.
