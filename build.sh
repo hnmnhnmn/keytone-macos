@@ -34,7 +34,7 @@ cat > "$APP/Contents/Info.plist" <<P
 <key>LSUIElement</key><true/>
 </dict></plist>
 P
-codesign --force --sign "${SIGN_ID:--}" "$APP"
+./scripts/sign.sh "$APP"
 "$APP/Contents/MacOS/Keytone" --selftest
 if [ "$1" = "--install" ]; then
   rm -rf "/Applications/$APP"
