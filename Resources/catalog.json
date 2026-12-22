@@ -1,0 +1,1330 @@
+{
+ "boards": [
+  {
+   "id": "air75",
+   "brand": "NuPhy",
+   "name": "Air75 V3",
+   "color": "Nova White",
+   "size": "75%",
+   "banks": [
+    "red",
+    "brown",
+    "blush"
+   ]
+  },
+  {
+   "id": "k3max",
+   "brand": "Keychron",
+   "name": "K3 Max",
+   "color": "Space Gray",
+   "size": "75%",
+   "banks": [
+    "k3"
+   ]
+  },
+  {
+   "id": "one3pro",
+   "brand": "Ducky",
+   "name": "One 3 Pro",
+   "color": "Nazca Line",
+   "size": "60%",
+   "banks": [
+    "ducky"
+   ]
+  },
+  {
+   "id": "azoth",
+   "brand": "ASUS",
+   "name": "ROG Azoth",
+   "color": "Black",
+   "size": "75%",
+   "banks": [
+    "azoth"
+   ]
+  },
+  {
+   "id": "woot",
+   "brand": "Wooting",
+   "name": "80HE",
+   "color": "Black",
+   "size": "80%",
+   "banks": [
+    "woot"
+   ]
+  },
+  {
+   "id": "pop",
+   "brand": "Logitech",
+   "name": "POP Keys",
+   "color": "Daydream",
+   "size": "75%",
+   "banks": [
+    "pop"
+   ]
+  },
+  {
+   "id": "k2",
+   "brand": "Keychron",
+   "name": "K2 HE",
+   "color": "Special Edition · Black",
+   "size": "75%",
+   "banks": [
+    "k2"
+   ]
+  },
+  {
+   "id": "mk",
+   "brand": "Cooler Master",
+   "name": "MK770",
+   "color": "Macaron",
+   "size": "96%",
+   "banks": [
+    "mk"
+   ]
+  },
+  {
+   "id": "hh",
+   "brand": "HHKB",
+   "name": "Professional HYBRID",
+   "color": "Charcoal",
+   "size": "60%",
+   "banks": [
+    "hh"
+   ]
+  },
+  {
+   "id": "q5",
+   "brand": "Keychron",
+   "name": "Q5 Max",
+   "color": "Carbon Black",
+   "size": "96%",
+   "banks": [
+    "q5"
+   ]
+  },
+  {
+   "id": "apex",
+   "brand": "SteelSeries",
+   "name": "Apex Pro",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "apex"
+   ]
+  },
+  {
+   "id": "mx",
+   "brand": "Logitech",
+   "name": "MX Mechanical Mini",
+   "color": "Graphite",
+   "size": "75%",
+   "banks": [
+    "mx"
+   ]
+  },
+  {
+   "id": "akko",
+   "brand": "Akko",
+   "name": "3068B Plus",
+   "color": "Black & Gold",
+   "size": "65%",
+   "banks": [
+    "akko",
+    "akko1"
+   ]
+  },
+  {
+   "id": "dragon",
+   "brand": "Akko",
+   "name": "MOD 007 V3 HE",
+   "color": "Year of Dragon",
+   "size": "75%",
+   "banks": [
+    "dragon",
+    "dragon1"
+   ]
+  },
+  {
+   "id": "k70",
+   "brand": "Corsair",
+   "name": "K70 RGB PRO",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "k70",
+    "k701"
+   ]
+  },
+  {
+   "id": "razer",
+   "brand": "Razer",
+   "name": "Huntsman Mini",
+   "color": "Black",
+   "size": "60%",
+   "banks": [
+    "razer"
+   ]
+  },
+  {
+   "id": "g713",
+   "brand": "Logitech",
+   "name": "G713",
+   "color": "White Mist",
+   "size": "TKL",
+   "banks": [
+    "g713"
+   ]
+  },
+  {
+   "id": "k65",
+   "brand": "Corsair",
+   "name": "K65 PLUS Wireless",
+   "color": "Midnight Grey",
+   "size": "75%",
+   "banks": [
+    "k65"
+   ]
+  },
+  {
+   "id": "fal",
+   "brand": "ASUS",
+   "name": "ROG Falchion RX Low Profile",
+   "color": "White",
+   "size": "65%",
+   "banks": [
+    "fal"
+   ]
+  },
+  {
+   "id": "w60",
+   "brand": "Wooting",
+   "name": "60HE",
+   "color": "Black",
+   "size": "60%",
+   "banks": [
+    "w60"
+   ]
+  },
+  {
+   "id": "mon",
+   "brand": "MonsGeek",
+   "name": "M1 V5",
+   "color": "Black",
+   "size": "75%",
+   "banks": [
+    "mon"
+   ]
+  },
+  {
+   "id": "sf",
+   "brand": "Ducky",
+   "name": "One 3 SF",
+   "color": "Yellow",
+   "size": "65%",
+   "banks": [
+    "ducky"
+   ]
+  },
+  {
+   "id": "cherry",
+   "brand": "CHERRY",
+   "name": "KC 200 MX",
+   "color": "White · Silver",
+   "size": "100%",
+   "banks": [
+    "cherry"
+   ]
+  },
+  {
+   "id": "rv3",
+   "brand": "Razer",
+   "name": "Huntsman V3 Pro",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "rv3"
+   ]
+  },
+  {
+   "id": "g515",
+   "brand": "Logitech",
+   "name": "G515 LIGHTSPEED TKL",
+   "color": "Black",
+   "size": "TKL",
+   "banks": [
+    "g515"
+   ]
+  },
+  {
+   "id": "glorious",
+   "brand": "Glorious",
+   "name": "GMMK 3 PRO HE",
+   "color": "65% · Rose",
+   "size": "65%",
+   "banks": [
+    "glorious"
+   ]
+  },
+  {
+   "id": "gpro",
+   "brand": "Logitech",
+   "name": "PRO X TKL LIGHTSPEED",
+   "color": "White",
+   "size": "TKL",
+   "banks": [
+    "gpro"
+   ]
+  },
+  {
+   "id": "v5",
+   "brand": "CHERRY XTRFY",
+   "name": "K5V2 Compact",
+   "color": "Transparent White",
+   "size": "65%",
+   "banks": [
+    "v5"
+   ]
+  },
+  {
+   "id": "x60",
+   "brand": "Logitech",
+   "name": "PRO X 60 LIGHTSPEED",
+   "color": "Black",
+   "size": "60%",
+   "banks": [
+    "x60"
+   ]
+  },
+  {
+   "id": "k95",
+   "brand": "Corsair",
+   "name": "K95 RGB PLATINUM",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "k95"
+   ]
+  },
+  {
+   "id": "k70mk2",
+   "brand": "Corsair",
+   "name": "K70 RGB MK.2",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "k70mk2"
+   ]
+  },
+  {
+   "id": "k100",
+   "brand": "Corsair",
+   "name": "K100 RGB",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "k100"
+   ]
+  },
+  {
+   "id": "k70mini",
+   "brand": "Corsair",
+   "name": "K70 PRO MINI WIRELESS",
+   "color": "Black",
+   "size": "60%",
+   "banks": [
+    "k70mini"
+   ]
+  },
+  {
+   "id": "k65mini",
+   "brand": "Corsair",
+   "name": "K65 PRO MINI",
+   "color": "Black",
+   "size": "65%",
+   "banks": [
+    "k65mini"
+   ]
+  },
+  {
+   "id": "k70core",
+   "brand": "Corsair",
+   "name": "K70 CORE RGB",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "k70core"
+   ]
+  },
+  {
+   "id": "k70tkl",
+   "brand": "Corsair",
+   "name": "K70 PRO TKL",
+   "color": "Black",
+   "size": "TKL",
+   "banks": [
+    "k70tkl"
+   ]
+  },
+  {
+   "id": "makr",
+   "brand": "Corsair",
+   "name": "MAKR 75",
+   "color": "Black · White · Yellow",
+   "size": "75%",
+   "banks": [
+    "makr"
+   ]
+  },
+  {
+   "id": "van96",
+   "brand": "Corsair",
+   "name": "VANGUARD PRO 96",
+   "color": "Black",
+   "size": "96%",
+   "banks": [
+    "van96"
+   ]
+  },
+  {
+   "id": "galleon",
+   "brand": "Corsair",
+   "name": "GALLEON 100 SD",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "galleon"
+   ]
+  },
+  {
+   "id": "k100air",
+   "brand": "Corsair",
+   "name": "K100 AIR WIRELESS",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "k100air"
+   ]
+  },
+  {
+   "id": "van99",
+   "brand": "Corsair",
+   "name": "VANGUARD AIR 99 WIRELESS",
+   "color": "Black",
+   "size": "96%",
+   "banks": [
+    "van99"
+   ]
+  },
+  {
+   "id": "elite",
+   "brand": "Razer",
+   "name": "Huntsman Elite",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "elite"
+   ]
+  },
+  {
+   "id": "hte",
+   "brand": "Razer",
+   "name": "Huntsman Tournament Edition",
+   "color": "Black",
+   "size": "TKL",
+   "banks": [
+    "hte"
+   ]
+  },
+  {
+   "id": "sf2",
+   "brand": "Ducky",
+   "name": "One 2 SF",
+   "color": "Black · White",
+   "size": "65%",
+   "banks": [
+    "sf2"
+   ]
+  },
+  {
+   "id": "onex",
+   "brand": "Ducky",
+   "name": "One X",
+   "color": "Classic Black",
+   "size": "60%",
+   "banks": [
+    "onex"
+   ]
+  },
+  {
+   "id": "outlaw",
+   "brand": "Ducky",
+   "name": "ProjectD Outlaw65",
+   "color": "Black · White",
+   "size": "65%",
+   "banks": [
+    "outlaw",
+    "outlaw1"
+   ]
+  },
+  {
+   "id": "extreme",
+   "brand": "ASUS",
+   "name": "ROG Azoth Extreme",
+   "color": "Gunmetal",
+   "size": "75%",
+   "banks": [
+    "extreme"
+   ]
+  },
+  {
+   "id": "morph",
+   "brand": "ASUS",
+   "name": "ROG Strix Morph 96 Wireless",
+   "color": "Black",
+   "size": "96%",
+   "banks": [
+    "morph"
+   ]
+  },
+  {
+   "id": "sk621",
+   "brand": "Cooler Master",
+   "name": "SK621",
+   "color": "Gunmetal",
+   "size": "65%",
+   "banks": [
+    "sk621"
+   ]
+  },
+  {
+   "id": "sk630",
+   "brand": "Cooler Master",
+   "name": "SK630",
+   "color": "Gunmetal",
+   "size": "TKL",
+   "banks": [
+    "sk630"
+   ]
+  },
+  {
+   "id": "vulcan",
+   "brand": "ROCCAT",
+   "name": "Vulcan 120 AIMO",
+   "color": "Silver",
+   "size": "100%",
+   "banks": [
+    "vulcan"
+   ]
+  },
+  {
+   "id": "gk50",
+   "brand": "MSI",
+   "name": "Vigor GK50 Low Profile",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "gk50"
+   ]
+  },
+  {
+   "id": "fmini",
+   "brand": "NZXT",
+   "name": "Function MiniTKL",
+   "color": "White · Black",
+   "size": "75%",
+   "banks": [
+    "fmini"
+   ]
+  },
+  {
+   "id": "func2",
+   "brand": "NZXT",
+   "name": "Function 2",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "func2"
+   ]
+  },
+  {
+   "id": "felite",
+   "brand": "NZXT",
+   "name": "Function Elite MiniTKL",
+   "color": "Black",
+   "size": "75%",
+   "banks": [
+    "felite"
+   ]
+  },
+  {
+   "id": "mx31",
+   "brand": "CHERRY",
+   "name": "MX 3.1",
+   "color": "White",
+   "size": "100%",
+   "banks": [
+    "mx31"
+   ]
+  },
+  {
+   "id": "mx83",
+   "brand": "CHERRY XTRFY",
+   "name": "MX 8.3 TKL Wireless",
+   "color": "Slate",
+   "size": "TKL",
+   "banks": [
+    "mx83"
+   ]
+  },
+  {
+   "id": "mx82",
+   "brand": "CHERRY XTRFY",
+   "name": "MX 8.2 PRO TMR",
+   "color": "Black",
+   "size": "TKL",
+   "banks": [
+    "mx82"
+   ]
+  },
+  {
+   "id": "g515r",
+   "brand": "Logitech",
+   "name": "G515 RAPID TKL",
+   "color": "Black",
+   "size": "TKL",
+   "banks": [
+    "g515r"
+   ]
+  },
+  {
+   "id": "gx2",
+   "brand": "Logitech",
+   "name": "PRO X2 RAPID",
+   "color": "Black",
+   "size": "TKL",
+   "banks": [
+    "gx2"
+   ]
+  },
+  {
+   "id": "mod007b",
+   "brand": "Akko",
+   "name": "MOD 007B HE",
+   "color": "Cream · White",
+   "size": "75%",
+   "banks": [
+    "mod007b"
+   ]
+  },
+  {
+   "id": "mod68",
+   "brand": "Akko",
+   "name": "MOD68 HE",
+   "color": "Transparent White",
+   "size": "65%",
+   "banks": [
+    "mod68"
+   ]
+  },
+  {
+   "id": "fun60",
+   "brand": "MonsGeek",
+   "name": "FUN60 Pro HE",
+   "color": "Black",
+   "size": "60%",
+   "banks": [
+    "fun60"
+   ]
+  },
+  {
+   "id": "k98m",
+   "brand": "Logitech",
+   "name": "Alto Keys K98M",
+   "color": "Lilac",
+   "size": "98%",
+   "banks": [
+    "k98m"
+   ]
+  },
+  {
+   "id": "magic",
+   "brand": "Apple",
+   "name": "Magic Keyboard",
+   "color": "White · Touch ID",
+   "size": "75%",
+   "banks": [
+    "magic"
+   ]
+  },
+  {
+   "id": "dark",
+   "brand": "be quiet!",
+   "name": "Dark Mount",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "dark"
+   ]
+  },
+  {
+   "id": "light",
+   "brand": "be quiet!",
+   "name": "Light Mount",
+   "color": "Black",
+   "size": "100%",
+   "banks": [
+    "light"
+   ]
+  },
+  {
+   "id": "kb65",
+   "brand": "Endgame Gear",
+   "name": "KB65HE",
+   "color": "Black",
+   "size": "65%",
+   "banks": [
+    "kb65"
+   ]
+  },
+  {
+   "id": "h75",
+   "brand": "Sony",
+   "name": "INZONE KBD-H75",
+   "color": "Black",
+   "size": "75%",
+   "banks": [
+    "h75"
+   ]
+  },
+  {
+   "id": "kb7",
+   "brand": "Turtle Beach",
+   "name": "Command Series KB7",
+   "color": "Black · Copper",
+   "size": "TKL",
+   "banks": [
+    "kb7"
+   ]
+  },
+  {
+   "id": "raycast",
+   "brand": "Raycast",
+   "name": "Keyboard",
+   "color": "Black",
+   "size": "75%",
+   "banks": [
+    "raycast"
+   ]
+  }
+ ],
+ "banks": {
+  "red": {
+   "name": "Red nano",
+   "type": "Linear red",
+   "color": "#ef594a",
+   "credit": "NuPhy audio demo",
+   "source": "https://jp.nuphy.com/products/nuphy-air75-v3",
+   "gain": 1
+  },
+  "brown": {
+   "name": "Brown nano",
+   "type": "Tactile brown",
+   "color": "#975b35",
+   "credit": "NuPhy audio demo",
+   "source": "https://jp.nuphy.com/products/nuphy-air75-v3",
+   "gain": 0.99
+  },
+  "blush": {
+   "name": "Blush nano",
+   "type": "Silent",
+   "color": "#eeb2c6",
+   "credit": "NuPhy audio demo",
+   "source": "https://jp.nuphy.com/products/nuphy-air75-v3",
+   "gain": 0.39
+  },
+  "k3": {
+   "name": "Gateron LP 2.0 Red",
+   "type": "Low-profile red",
+   "color": "#ed4837",
+   "credit": "ComputerBase · K3 Max",
+   "source": "https://www.computerbase.de/artikel/tastaturen/keychron-k3-max-test.91083/",
+   "gain": 0.79
+  },
+  "ducky": {
+   "name": "MX Silent Red",
+   "type": "Silent red",
+   "color": "#f38289",
+   "credit": "ComputerBase · One 3 SF",
+   "source": "https://www.computerbase.de/artikel/tastaturen/ducky-one-3-sf-test.80641/seite-2",
+   "gain": 0.53
+  },
+  "raycast": {
+   "name": "Nano Blush",
+   "type": "Silent linear",
+   "color": "#e58d86",
+   "credit": "Raycast switch preview",
+   "source": "https://www.raycast.com/keyboard",
+   "gain": 0.42
+  },
+  "azoth": {
+   "name": "ROG NX Red",
+   "type": "Linear red",
+   "color": "#e7453b",
+   "credit": "ComputerBase · ROG Azoth",
+   "source": "https://www.computerbase.de/artikel/tastaturen/asus-rog-azoth-test.82830/",
+   "gain": 0.83
+  },
+  "woot": {
+   "name": "Lekker V2 60",
+   "type": "Linear magnetic",
+   "color": "#45a7dd",
+   "credit": "ComputerBase · 80HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/wooting-80he-test.91106/",
+   "gain": 0.83
+  },
+  "pop": {
+   "name": "TTC Brown",
+   "type": "Tactile brown",
+   "color": "#a5744a",
+   "credit": "ComputerBase · POP Keys",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-pop-keys-tastatur-test.79318/seite-2",
+   "gain": 0.83
+  },
+  "k2": {
+   "name": "Gateron Nebula",
+   "type": "Dual-rail magnetic",
+   "color": "#c285d3",
+   "credit": "ComputerBase · K2 HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/keychron-k2-he-test.91685/",
+   "gain": 0.83
+  },
+  "mk": {
+   "name": "Kailh Box V2 Red",
+   "type": "Linear red",
+   "color": "#ed6051",
+   "credit": "ComputerBase · MK770",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cooler-master-mk770-test.88806/",
+   "gain": 0.83
+  },
+  "hh": {
+   "name": "Topre 45g",
+   "type": "Tactile capacitive",
+   "color": "#85808f",
+   "credit": "ComputerBase · Professional HYBRID",
+   "source": "https://www.computerbase.de/artikel/tastaturen/hhkb-professional-hybrid-test.87274/",
+   "gain": 0.73
+  },
+  "q5": {
+   "name": "Gateron Jupiter Red",
+   "type": "Linear red",
+   "color": "#e74d46",
+   "credit": "ComputerBase · Q5 Max",
+   "source": "https://www.computerbase.de/artikel/tastaturen/keychron-q5-max-test.89792/",
+   "gain": 0.83
+  },
+  "apex": {
+   "name": "OmniPoint",
+   "type": "Adjustable magnetic",
+   "color": "#c45e99",
+   "credit": "ComputerBase · Apex Pro",
+   "source": "https://www.computerbase.de/artikel/tastaturen/steelseries-apex-pro-test.69386/",
+   "gain": 0.83
+  },
+  "mx": {
+   "name": "Kailh Choc V2 Brown",
+   "type": "Low-profile brown",
+   "color": "#a97848",
+   "credit": "ComputerBase · MX Mechanical Mini",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-mx-mechanical-mini-test.80602/",
+   "gain": 0.7
+  },
+  "akko": {
+   "name": "Jelly Purple",
+   "type": "Tactile",
+   "color": "#b383cb",
+   "credit": "ComputerBase · 3068B Plus",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-3068plus-test.81718/",
+   "gain": 0.83
+  },
+  "akko1": {
+   "name": "Jelly Pink",
+   "type": "Linear",
+   "color": "#eb9bbb",
+   "credit": "ComputerBase · 3068B Plus",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-3068plus-test.81718/",
+   "gain": 0.83
+  },
+  "dragon": {
+   "name": "Akko Astrolink",
+   "type": "Magnetic",
+   "color": "#78b8cf",
+   "credit": "ComputerBase · MOD 007 V3 HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-mod-007-v3-he-year-of-dragon-test.93063/",
+   "gain": 0.83
+  },
+  "dragon1": {
+   "name": "Astrolink · FR4",
+   "type": "FR4 plate",
+   "color": "#4d9fbb",
+   "credit": "ComputerBase · MOD 007 V3 HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-mod-007-v3-he-year-of-dragon-test.93063/",
+   "gain": 0.83
+  },
+  "k70": {
+   "name": "MX Speed Silver",
+   "type": "Linear silver",
+   "color": "#a7adb7",
+   "credit": "ComputerBase · K70 RGB PRO",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k70-rgb-pro-test.80258/",
+   "gain": 0.83
+  },
+  "k701": {
+   "name": "Speed Silver + O-ring",
+   "type": "Damped",
+   "color": "#878b91",
+   "credit": "ComputerBase · K70 RGB PRO",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k70-rgb-pro-test.80258/",
+   "gain": 0.83
+  },
+  "razer": {
+   "name": "Razer Purple",
+   "type": "Clicky optical",
+   "color": "#ad5fda",
+   "credit": "ComputerBase · Huntsman Mini",
+   "source": "https://www.computerbase.de/artikel/tastaturen/razer-huntsman-mini-test.73035/seite-2",
+   "gain": 0.83
+  },
+  "g713": {
+   "name": "GX Brown",
+   "type": "Tactile brown",
+   "color": "#9b673f",
+   "credit": "ComputerBase · G713",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-g715-713-test.81396/",
+   "gain": 0.83
+  },
+  "k65": {
+   "name": "MLX Red",
+   "type": "Linear red",
+   "color": "#e94a43",
+   "credit": "ComputerBase · K65 PLUS Wireless",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k65-plus-wireless-test.86898/",
+   "gain": 0.83
+  },
+  "fal": {
+   "name": "ROG RX LP Red",
+   "type": "Low-profile linear optical",
+   "color": "#eb575b",
+   "credit": "ComputerBase · ROG Falchion RX Low Profile",
+   "source": "https://www.computerbase.de/artikel/tastaturen/asus-rog-falchion-rx-test.86460/",
+   "gain": 0.83
+  },
+  "w60": {
+   "name": "Lekker 60",
+   "type": "Linear magnetic",
+   "color": "#46a2cb",
+   "credit": "ComputerBase · 60HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/wooting-60he-analog-switch-test.83117/",
+   "gain": 0.83
+  },
+  "mon": {
+   "name": "Akko V3 Piano Pro",
+   "type": "Linear",
+   "color": "#424347",
+   "credit": "ComputerBase · M1 V5",
+   "source": "https://www.computerbase.de/artikel/tastaturen/monsgeek-m1-v5-test.90672/",
+   "gain": 0.83
+  },
+  "cherry": {
+   "name": "MX2A Silent Red",
+   "type": "Silent red",
+   "color": "#ed898b",
+   "credit": "ComputerBase · KC 200 MX",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cherry-mx2a-kc-200-mx-test.85981/",
+   "gain": 0.5
+  },
+  "rv3": {
+   "name": "Analog Optical Gen 2",
+   "type": "Analog optical",
+   "color": "#65b843",
+   "credit": "ComputerBase · Huntsman V3 Pro",
+   "source": "https://www.computerbase.de/artikel/tastaturen/razer-huntsman-v3-pro-test.88727/",
+   "gain": 0.83
+  },
+  "g515": {
+   "name": "GL LP Brown",
+   "type": "Low-profile brown",
+   "color": "#956f4c",
+   "credit": "ComputerBase · G515 LIGHTSPEED TKL",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-g515-lightspeed-tkl-test.88578/",
+   "gain": 0.83
+  },
+  "glorious": {
+   "name": "Glorious Ultralight",
+   "type": "Linear mechanical",
+   "color": "#94bcb6",
+   "credit": "ComputerBase · GMMK 3 PRO HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/glorious-gmmk-3-pro-he-test.89042/",
+   "gain": 0.83
+  },
+  "gpro": {
+   "name": "GX Brown",
+   "type": "Tactile brown",
+   "color": "#986643",
+   "credit": "ComputerBase · PRO X TKL LIGHTSPEED",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-pro-x-tkl-test.85452/",
+   "gain": 0.83
+  },
+  "v5": {
+   "name": "MX2A Red",
+   "type": "Linear red",
+   "color": "#ea6052",
+   "credit": "ComputerBase · K5V2 Compact",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cherry-xtrfy-k5v2-compact-test.87342/",
+   "gain": 0.83
+  },
+  "x60": {
+   "name": "GX Optical Tactile",
+   "type": "Tactile optical",
+   "color": "#865849",
+   "credit": "ComputerBase · PRO X 60 LIGHTSPEED",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-g-pro-x-60-test.87467/",
+   "gain": 0.83
+  },
+  "k95": {
+   "name": "MX Speed Silver",
+   "type": "Linear silver",
+   "color": "#a7adb7",
+   "credit": "ComputerBase · K95 RGB PLATINUM",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k95-rgb-platinum-test.58397/",
+   "gain": 0.83
+  },
+  "k70mk2": {
+   "name": "MX Brown",
+   "type": "Tactile brown",
+   "color": "#9b673f",
+   "credit": "ComputerBase · K70 RGB MK.2",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k70-mk2.63932/",
+   "gain": 0.58
+  },
+  "k100": {
+   "name": "Corsair OPX",
+   "type": "Linear optical",
+   "color": "#c9ccd2",
+   "credit": "ComputerBase · K100 RGB",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k100-rgb-test.73159/",
+   "gain": 0.59
+  },
+  "k70mini": {
+   "name": "MX Speed Silver",
+   "type": "Linear silver",
+   "color": "#b1b6bf",
+   "credit": "ComputerBase · K70 PRO MINI WIRELESS",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k70-rgb-pro-mini-test.81031/",
+   "gain": 0.7
+  },
+  "k65mini": {
+   "name": "Corsair OPX",
+   "type": "Linear optical",
+   "color": "#ced1d6",
+   "credit": "ComputerBase · K65 PRO MINI",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k65-pro-mini-test.84715/",
+   "gain": 0.72
+  },
+  "k70core": {
+   "name": "Corsair MLX Red",
+   "type": "Linear red",
+   "color": "#e2473d",
+   "credit": "ComputerBase · K70 CORE RGB",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k70-core-rgb-test.85463/",
+   "gain": 0.73
+  },
+  "k70tkl": {
+   "name": "MGX Hyperdrive",
+   "type": "Adjustable magnetic",
+   "color": "#d7c23b",
+   "credit": "ComputerBase · K70 PRO TKL",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k70-pro-tkl-test.92125/",
+   "gain": 0.71
+  },
+  "makr": {
+   "name": "MLX Pulse",
+   "type": "Linear, thocky",
+   "color": "#e6c62f",
+   "credit": "ComputerBase · MAKR 75",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-makr-75-test.92860/",
+   "gain": 0.93
+  },
+  "van96": {
+   "name": "MGX Hyperdrive",
+   "type": "Adjustable magnetic",
+   "color": "#d7c23b",
+   "credit": "ComputerBase · VANGUARD PRO 96",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-vanguard-pro-96-test.94161/",
+   "gain": 0.87
+  },
+  "galleon": {
+   "name": "MLX Pulse",
+   "type": "Linear, thocky",
+   "color": "#e6c62f",
+   "credit": "ComputerBase · GALLEON 100 SD",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-galleon-100-sd-test.95879/",
+   "gain": 0.81
+  },
+  "k100air": {
+   "name": "MX Ultra Low Profile Tactile",
+   "type": "Ultra-low tactile",
+   "color": "#6f7f94",
+   "credit": "ComputerBase · K100 AIR WIRELESS",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-k100-rgb-air-test.81827/",
+   "gain": 0.78
+  },
+  "van99": {
+   "name": "OPX Low Profile",
+   "type": "Low-profile linear optical",
+   "color": "#dfe2e6",
+   "credit": "ComputerBase · VANGUARD AIR 99 WIRELESS",
+   "source": "https://www.computerbase.de/artikel/tastaturen/corsair-vanguard-air-99-wireless-review.96325/",
+   "gain": 0.69
+  },
+  "elite": {
+   "name": "Razer Purple",
+   "type": "Clicky optical",
+   "color": "#ad5fda",
+   "credit": "ComputerBase · Huntsman Elite",
+   "source": "https://www.computerbase.de/artikel/tastaturen/razer-huntsman-elite-test.64199/",
+   "gain": 0.66
+  },
+  "hte": {
+   "name": "Razer Red",
+   "type": "Linear optical",
+   "color": "#d8483f",
+   "credit": "ComputerBase · Huntsman Tournament Edition",
+   "source": "https://www.computerbase.de/artikel/tastaturen/razer-huntsman-tournament-edition-test.69554/",
+   "gain": 0.55
+  },
+  "sf2": {
+   "name": "MX Silent Red",
+   "type": "Silent red",
+   "color": "#ed8f92",
+   "credit": "ComputerBase · One 2 SF",
+   "source": "https://www.computerbase.de/artikel/tastaturen/ducky-one-2-sf-test.70633/",
+   "gain": 0.63
+  },
+  "onex": {
+   "name": "Ducky Inductive",
+   "type": "Adjustable inductive",
+   "color": "#f0c32f",
+   "credit": "ComputerBase · One X",
+   "source": "https://www.computerbase.de/artikel/tastaturen/ducky-one-x-test.90175/",
+   "gain": 0.93
+  },
+  "outlaw": {
+   "name": "MX2A Red · FR4",
+   "type": "Linear red, FR4 plate",
+   "color": "#dc4a42",
+   "credit": "ComputerBase · ProjectD Outlaw65",
+   "source": "https://www.computerbase.de/artikel/tastaturen/ducky-project-d-outlaw-65-test.87000/",
+   "gain": 1.06
+  },
+  "outlaw1": {
+   "name": "MX2A Red · POM",
+   "type": "Linear red, POM plate",
+   "color": "#e9776f",
+   "credit": "ComputerBase · ProjectD Outlaw65",
+   "source": "https://www.computerbase.de/artikel/tastaturen/ducky-project-d-outlaw-65-test.87000/",
+   "gain": 1.1
+  },
+  "extreme": {
+   "name": "ROG NX Snow",
+   "type": "Linear",
+   "color": "#dfe6ee",
+   "credit": "ComputerBase · ROG Azoth Extreme",
+   "source": "https://www.computerbase.de/artikel/tastaturen/asus-rog-azoth-extreme-test.89026/",
+   "gain": 0.93
+  },
+  "morph": {
+   "name": "ROG NX Snow V2",
+   "type": "Linear",
+   "color": "#d5dde8",
+   "credit": "ComputerBase · ROG Strix Morph 96 Wireless",
+   "source": "https://www.computerbase.de/artikel/tastaturen/asus-strix-morph-96-wireless-review.96701/",
+   "gain": 0.9
+  },
+  "sk621": {
+   "name": "MX Low Profile Red",
+   "type": "Low-profile red",
+   "color": "#dd443b",
+   "credit": "ComputerBase · SK621",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cooler-master-sk621-630-test.67406/",
+   "gain": 0.78
+  },
+  "sk630": {
+   "name": "MX Low Profile Red",
+   "type": "Low-profile red",
+   "color": "#dd443b",
+   "credit": "ComputerBase · SK630",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cooler-master-sk621-630-test.67406/",
+   "gain": 0.74
+  },
+  "vulcan": {
+   "name": "ROCCAT Titan",
+   "type": "Tactile",
+   "color": "#8d6a4f",
+   "credit": "ComputerBase · Vulcan 120 AIMO",
+   "source": "https://www.computerbase.de/artikel/tastaturen/roccat-vulcan-120-aimo-test.64154/",
+   "gain": 0.79
+  },
+  "gk50": {
+   "name": "Kailh Low Profile White",
+   "type": "Low-profile clicky",
+   "color": "#eceef1",
+   "credit": "ComputerBase · Vigor GK50 Low Profile",
+   "source": "https://www.computerbase.de/artikel/tastaturen/msi-vigor-gk50-low-profile-test.69613/",
+   "gain": 0.64
+  },
+  "fmini": {
+   "name": "Gateron Red",
+   "type": "Linear red",
+   "color": "#d9413a",
+   "credit": "ComputerBase · Function MiniTKL",
+   "source": "https://www.computerbase.de/artikel/tastaturen/nzxt-function-minitkl-test.79908/",
+   "gain": 0.72
+  },
+  "func2": {
+   "name": "NZXT Swift Optical",
+   "type": "Linear optical",
+   "color": "#dc4c42",
+   "credit": "ComputerBase · Function 2",
+   "source": "https://www.computerbase.de/artikel/tastaturen/nzxt-function-2-test.86885/",
+   "gain": 0.81
+  },
+  "felite": {
+   "name": "NZXT Magnetic",
+   "type": "Adjustable magnetic",
+   "color": "#9a6fd0",
+   "credit": "ComputerBase · Function Elite MiniTKL",
+   "source": "https://www.computerbase.de/artikel/tastaturen/nzxt-function-elite-minitkl-test.91085/",
+   "gain": 0.93
+  },
+  "mx31": {
+   "name": "MX2A Red",
+   "type": "Linear red",
+   "color": "#e34d43",
+   "credit": "ComputerBase · MX 3.1",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cherry-xtrfy-mx-3-1-test.89793/",
+   "gain": 0.59
+  },
+  "mx83": {
+   "name": "MX2A Red RGB",
+   "type": "Linear red",
+   "color": "#dd473e",
+   "credit": "ComputerBase · MX 8.3 TKL Wireless",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cherry-mx-8-3-tkl-test.93288/",
+   "gain": 0.86
+  },
+  "mx82": {
+   "name": "MK Crystal Magnetic",
+   "type": "Linear TMR",
+   "color": "#c9e0ec",
+   "credit": "ComputerBase · MX 8.2 PRO TMR",
+   "source": "https://www.computerbase.de/artikel/tastaturen/cherry-mx-8-2-pro-tmr-test.96180/",
+   "gain": 0.77
+  },
+  "g515r": {
+   "name": "Low-profile Analog",
+   "type": "Low-profile magnetic",
+   "color": "#8f77c9",
+   "credit": "ComputerBase · G515 RAPID TKL",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-g515-rapid-tkl-test.94472/",
+   "gain": 0.89
+  },
+  "gx2": {
+   "name": "Gateron KS-20",
+   "type": "Adjustable magnetic",
+   "color": "#e4e6ea",
+   "credit": "ComputerBase · PRO X2 RAPID",
+   "source": "https://www.computerbase.de/artikel/tastaturen/logitech-g-pro-x2-rapid-test.99375/",
+   "gain": 0.78
+  },
+  "mod007b": {
+   "name": "Cream Yellow Magnetic",
+   "type": "Linear magnetic",
+   "color": "#f0d873",
+   "credit": "ComputerBase · MOD 007B HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-mod-007b-he-test.87947/",
+   "gain": 0.91
+  },
+  "mod68": {
+   "name": "Akko AstroAim",
+   "type": "Linear magnetic",
+   "color": "#dfe9e6",
+   "credit": "ComputerBase · MOD68 HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-mod68-he-magnetic-keyboard-test.94880/",
+   "gain": 1
+  },
+  "fun60": {
+   "name": "Akko Glare",
+   "type": "Linear magnetic",
+   "color": "#e8d9f0",
+   "credit": "ComputerBase · FUN60 Pro HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/akko-monsgeek-fun-60-pro-test.92933/",
+   "gain": 0.76
+  },
+  "k98m": {
+   "name": "Marble",
+   "type": "Linear",
+   "color": "#d9dbe6",
+   "credit": "GIGAZINE · Alto Keys K98M",
+   "source": "https://www.youtube.com/watch?v=k_BzQQ0TUq4",
+   "gain": 0.62
+  },
+  "magic": {
+   "name": "Scissor",
+   "type": "Quiet tactile",
+   "color": "#c3c6cd",
+   "credit": "Freesound · Magic Keyboard",
+   "source": "https://freesound.org/people/muffinrealsound/sounds/521678/",
+   "gain": 0.5
+  },
+  "dark": {
+   "name": "be quiet! Orange",
+   "type": "Silent linear",
+   "color": "#ef7d25",
+   "credit": "ComputerBase · Dark Mount",
+   "source": "https://www.computerbase.de/artikel/tastaturen/be-quiet-dark-mount-light-mount-test.91991/",
+   "gain": 0.79
+  },
+  "light": {
+   "name": "be quiet! Orange",
+   "type": "Silent linear",
+   "color": "#ef7d25",
+   "credit": "ComputerBase · Light Mount",
+   "source": "https://www.computerbase.de/artikel/tastaturen/be-quiet-dark-mount-light-mount-test.91991/",
+   "gain": 0.59
+  },
+  "kb65": {
+   "name": "Gateron KS-37B",
+   "type": "Adjustable magnetic",
+   "color": "#f0f1f3",
+   "credit": "ComputerBase · KB65HE",
+   "source": "https://www.computerbase.de/artikel/tastaturen/endgame-gear-kb65he-test.87896/",
+   "gain": 0.64
+  },
+  "h75": {
+   "name": "Gateron Magnetic",
+   "type": "Adjustable magnetic",
+   "color": "#8f86c9",
+   "credit": "ComputerBase · INZONE KBD-H75",
+   "source": "https://www.computerbase.de/artikel/tastaturen/sony-inzone-kbd-h75-test.94162/",
+   "gain": 0.86
+  },
+  "kb7": {
+   "name": "Titan HE",
+   "type": "Low-profile magnetic",
+   "color": "#e07a3a",
+   "credit": "ComputerBase · Command Series KB7",
+   "source": "https://www.computerbase.de/artikel/tastaturen/turtle-beach-kb7-kp7-review.97611/",
+   "gain": 0.82
+  }
+ }
+}

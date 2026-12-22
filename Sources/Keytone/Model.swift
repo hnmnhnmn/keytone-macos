@@ -1,0 +1,119 @@
+import AppKit
+import ServiceManagement
+
+@Observable @MainActor
+final class Model {
+    static let shared = Model()
+
+    let engine = SoundEngine()
+    private(set) var board: Board
+    private(set) var bank: String
+    private(set) var granted = false
+    private(set) var asked = false
+    private(set) var demo = false
+    var enabled: Bool { didSet { save(enabled, "enabled"); gate.set(enabled, releases) } }
+    var releases: Bool { didSet { save(releases, "releases"); gate.set(enabled, releases) } }
+    var volume: Double { didSet { save(volume, "volume"); engine.setVolume(Float(volume)) } }
+    var loginError: String?
+
+    private let gate = Gate()
+    private var monitor: KeyMonitor!
+    private var demoTask: Task<Void, Never>?
+
+    /// Settings read from the keyboard thread.
+    final class Gate: @unchecked Sendable {
+        private let lock = NSLock()
+        private var on = true, up = true
+        func set(_ on: Bool, _ up: Bool) { lock.withLock { self.on = on; self.up = up } }
+        func allows(up isUp: Bool) -> Bool { lock.withLock { on && (!isUp || up) } }
+    }
+
+    private init() {
+        let d = UserDefaults.standard, catalog = Catalog.shared
+        d.register(defaults: ["enabled": true, "releases": true, "volume": 0.74])
+        let board = catalog.boards.first { $0.id == d.string(forKey: "board") } ?? catalog.boards[0]
+        self.board = board
+        let saved = d.string(forKey: "bank") ?? ""
+        bank = board.banks.contains(saved) ? saved : board.banks[0]
+        enabled = d.bool(forKey: "enabled")
+        releases = d.bool(forKey: "releases")
+        volume = d.double(forKey: "volume")
+        engine.setVolume(Float(volume))
+        engine.select(bank)
+        gate.set(enabled, releases)
+        let engine = engine, gate = gate
+        monitor = KeyMonitor { code, up in
+            if gate.allows(up: up) { engine.play(KeyMap.key(code), up: up) }
+        }
+        granted = monitor.start()
+        if !granted {
+            Task {
+                while !granted {
+                    try? await Task.sleep(for: .seconds(1))
+                    granted = monitor.start()
+                }
+            }
+        }
+    }
+
+    private func save(_ value: Any, _ key: String) { UserDefaults.standard.set(value, forKey: key) }
+
+    func select(_ board: Board, bank: String? = nil, preview: Bool = true) {
+        self.board = board
+        self.bank = bank ?? board.banks[0]
+        save(board.id, "board")
+        save(self.bank, "bank")
+        engine.select(self.bank)
+        if preview { play("hello") }
+    }
+
+    func toggleDemo() {
+        if demo { demoTask?.cancel(); demo = false } else { play("the quick brown fox jumps over the lazy dog\n") }
+    }
+
+    private func play(_ text: String) {
+        demoTask?.cancel()
+        demo = true
+        demoTask = Task {
+            for c in text {
+                let code = c == " " ? "Space" : c == "\n" ? "Enter" : "Key" + c.uppercased()
+                guard let key = KeyMap.keys.values.first(where: { $0.code == code }) else { continue }
+                try? await Task.sleep(for: .milliseconds(.random(in: 45...95)))
+                if Task.isCancelled { return }
+                engine.play(key)
+                try? await Task.sleep(for: .milliseconds(.random(in: 40...65)))
+                if Task.isCancelled { return }
+                if releases { engine.play(key, up: true) }
+            }
+            demo = false
+        }
+    }
+
+    func requestAccess() {
+        // The first call shows the system prompt. Later calls do nothing, so open Settings.
+        if asked || !CGRequestListenEventAccess() {
+            if asked {
+                NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
+            }
+        }
+        asked = true
+    }
+
+    func relaunch() {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", "sleep 0.6; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        try? p.run()
+        NSApp.terminate(nil)
+    }
+
+    var launchAtLogin: Bool {
+        get { SMAppService.mainApp.status == .enabled }
+        set {
+            do {
+                if newValue { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+                loginError = nil
+            } catch { loginError = error.localizedDescription }
+        }
+    }
+}
