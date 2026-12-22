@@ -17,13 +17,7 @@ Mechanical keyboard sounds for everything you type, in any app. Keytone is a nat
 
 Keytone starts at login. You can turn that off in its menu.
 
-**Updating:** macOS asks for Input Monitoring again after each update. If Keytone is already on in the list but stays silent, remove it with the **−** button and add it again.
-
-If that does not help, run this in Terminal, then click **Allow access** in Keytone again:
-
-```sh
-tccutil reset ListenEvent com.huy.keytone
-```
+**Updating:** macOS asks for Input Monitoring again after each update. Repeat step 3. Keytone removes the entry of the old version by itself.
 
 ## Install on Windows
 1. Open `Keytone-Setup-<version>.exe`. It installs for your account only and needs no administrator.

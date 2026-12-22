@@ -3,7 +3,7 @@ import Foundation
 /// Interface text from Resources/strings.json. To add a language, add it there and here.
 enum L10n {
     enum Key: String, CaseIterable {
-        case name, accessTitle, accessBody, accessUpdate, grant, openSettings, relaunch, volume, releases,
+        case name, accessTitle, accessBody, grant, openSettings, relaunch, volume, releases,
              login, choose, quit, play, stop, enable, search, noResults, language, system,
              background, none, onlyTyping,
              rain, storm, ocean, fire, night, train, vinyl, beat, keys, guitar, pad
