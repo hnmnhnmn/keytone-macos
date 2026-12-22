@@ -19,7 +19,9 @@
     <PackageReference Include="NAudio.Core" Version="2.2.1" />
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
     <PackageReference Include="WPF-UI" Version="3.0.5" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
+    <Content Include="licenses/*" LinkBase="Resources/licenses" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="../Resources/audio/*" LinkBase="Resources/audio" CopyToOutputDirectory="PreserveNewest" />
