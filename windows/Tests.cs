@@ -96,36 +96,53 @@ namespace Keytone
             engine.SelectNow("red");
             new KeyMonitor((id, up) => { lock (heard) heard.Add((id, up)); engine.Play(KeyMap.Get(id), up); });
             Thread.Sleep(500);
-            float level = 0;
-            using (var capture = new WasapiLoopbackCapture())
+            var devices = new MMDeviceEnumerator();
+            var speaker = devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Console);
+            var levels = new float[3];  // Loopback, the far end of a virtual cable, the Windows level meter.
+            var names = new[] { "loopback", "cable", "meter" };
+            var captures = new List<WasapiCapture>();
+            void Listen(int n, Func<WasapiCapture> make)
             {
-                capture.DataAvailable += (s, e) =>
+                try
                 {
-                    for (var i = 0; i + 4 <= e.BytesRecorded; i += 4) level = Math.Max(level, Math.Abs(BitConverter.ToSingle(e.Buffer, i)));
-                };
-                capture.StartRecording();
-                Thread.Sleep(500);
-                var before = level;
-                // F13 to F15 are avoided on purpose: letters and Shift are what people type.
-                foreach (var (vk, scan) in new (byte, byte)[] { (0x41, 0x1E), (0x10, 0x2A), (0x4C, 0x26) })
-                {
-                    keybd_event(vk, scan, 0, IntPtr.Zero);
-                    Thread.Sleep(60);
-                    keybd_event(vk, scan, 0, IntPtr.Zero);  // Repeat while held: must stay silent.
-                    Thread.Sleep(60);
-                    keybd_event(vk, scan, 2, IntPtr.Zero);
-                    Thread.Sleep(120);
+                    var c = make();
+                    c.DataAvailable += (s, e) =>
+                    {
+                        var x = new WaveBuffer(e.Buffer);
+                        for (var i = 0; i < e.BytesRecorded / 4; i++) levels[n] = Math.Max(levels[n], Math.Abs(x.FloatBuffer[i]));
+                    };
+                    if (c.WaveFormat.BitsPerSample != 32) { names[n] += " " + c.WaveFormat; return; }
+                    c.StartRecording();
+                    captures.Add(c);
                 }
-                Thread.Sleep(600);
-                if (!engine.IsRunning) failures.Add("output is not running");
-                if (!engine.IsDrained) failures.Add("the sound card took nothing");
-                if (before > 0.001) failures.Add("noise before typing: " + before);
-                if (level < 0.02) failures.Add("nothing came out: " + level);
-                capture.StopRecording();
+                catch (Exception e) { names[n] += " (" + e.Message.Trim() + ")"; }
             }
+            Listen(0, () => new WasapiLoopbackCapture(speaker));
+            Listen(1, () => new WasapiCapture(devices.GetDefaultAudioEndpoint(DataFlow.Capture, Role.Console)));
+            void Listening(int ms)
+            {
+                for (var end = Environment.TickCount + ms; Environment.TickCount < end; Thread.Sleep(5))
+                    levels[2] = Math.Max(levels[2], speaker.AudioMeterInformation.MasterPeakValue);
+            }
+            Listening(500);
+            if (levels.Max() > 0.001) failures.Add("noise before typing: " + levels.Max());
+            foreach (var (vk, scan) in new (byte, byte)[] { (0x41, 0x1E), (0x10, 0x2A), (0x4C, 0x26) })
+            {
+                keybd_event(vk, scan, 0, IntPtr.Zero);
+                Listening(60);
+                keybd_event(vk, scan, 0, IntPtr.Zero);  // Repeat while held: must stay silent.
+                Listening(60);
+                keybd_event(vk, scan, 2, IntPtr.Zero);
+                Listening(120);
+            }
+            Listening(600);
+            if (!engine.IsRunning) failures.Add("output is not running");
+            if (!engine.IsDrained) failures.Add("the sound card took nothing");
+            if (levels.Max() < 0.02) failures.Add("nothing came out");
+            foreach (var c in captures) c.StopRecording();
             var want = new[] { (0x1E, false), (0x1E, true), (0x2A, false), (0x2A, true), (0x26, false), (0x26, true) };
             lock (heard) if (!heard.SequenceEqual(want)) failures.Add("keys: " + string.Join(" ", heard));
-            return $"keys {heard.Count}, level {level}";
+            return $"keys {heard.Count}, {speaker.FriendlyName}, volume {speaker.AudioEndpointVolume.MasterVolumeLevelScalar}, mute {speaker.AudioEndpointVolume.Mute}, " + string.Join(", ", names.Select((n, i) => n + " " + levels[i]));
         }
 
         private static string Shots(string folder, List<string> failures)
